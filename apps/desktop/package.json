@@ -1,0 +1,50 @@
+{
+  "name": "@ofa/desktop",
+  "version": "0.9.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "OpenFootballAnalyzer desktop app (Electron)",
+  "author": "OpenFootballAnalyzer contributors",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.e2e.json",
+    "test:installed": "playwright test -c playwright.installed.config.ts",
+    "guide:screenshots": "electron-vite build && playwright test -c playwright.guide.config.ts",
+    "test:e2e": "electron-vite build && playwright test"
+  },
+  "dependencies": {
+    "@ofa/core": "workspace:*",
+    "@ofa/interop": "workspace:*",
+    "@ofa/ipc": "workspace:*",
+    "@ofa/ui": "workspace:*",
+    "@tanstack/react-virtual": "3.15.3",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "google-auth-library": "11.4.1",
+    "hls.js": "1.7.5",
+    "i18next": "27.2.15",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-resizable-panels": "4.27.5",
+    "ulid": "3.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "drizzle-kit": "0.31.11",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.4"
+  }
+}

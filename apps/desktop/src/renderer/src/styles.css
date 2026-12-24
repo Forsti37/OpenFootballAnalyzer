@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+@import '@ofa/ui/styles.css';
+/* Let Tailwind also scan the renderer sources. */
+@source '.';
+
+/* TAG-2: only allowed pulse — open start/stop category buttons (DESIGN.md §4). */
+@keyframes tag-open-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+
+.tag-button-pulse {
+  animation: tag-open-pulse var(--duration-base) ease-out infinite;
+  animation-duration: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-button-pulse {
+    animation: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}

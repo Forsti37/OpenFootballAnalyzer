@@ -1,0 +1,734 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Forsti37/OpenFootballAnalyzer/schema/ofa-v1.json",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "ofa-project"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "app": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "match": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "date": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "competition": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "venue": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 10000
+            },
+            "homeTeam": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "shortName": {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["own", "opponent"]
+                }
+              },
+              "required": ["id", "name", "shortName", "color", "kind"],
+              "additionalProperties": false
+            },
+            "awayTeam": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "shortName": {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["own", "opponent"]
+                }
+              },
+              "required": ["id", "name", "shortName", "color", "kind"],
+              "additionalProperties": false
+            },
+            "ownPlayers": {
+              "maxItems": 200,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "number": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999
+                  },
+                  "positions": {
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": ["GK", "CB", "FB", "DM", "CM", "AM", "W", "ST"]
+                    }
+                  }
+                },
+                "required": ["id", "firstName", "lastName", "number", "positions"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "date",
+            "competition",
+            "venue",
+            "notes",
+            "homeTeam",
+            "awayTeam",
+            "ownPlayers"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "de": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": ["de", "en"],
+          "additionalProperties": false
+        },
+        "categories": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "de": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": ["de", "en"],
+                "additionalProperties": false
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "hotkey": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1,
+                    "pattern": "^[A-Za-z]$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": ["fixed", "startstop"]
+              },
+              "leadMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60000
+              },
+              "lagMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60000
+              },
+              "defaultLabels": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "askPlayer": {
+                "type": "boolean"
+              },
+              "askRating": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "color",
+              "hotkey",
+              "mode",
+              "leadMs",
+              "lagMs",
+              "defaultLabels",
+              "askPlayer",
+              "askRating"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "labelGroups": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "de": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": ["de", "en"],
+                "additionalProperties": false
+              },
+              "exclusive": {
+                "type": "boolean"
+              },
+              "labels": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "name": {
+                      "type": "object",
+                      "properties": {
+                        "de": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      },
+                      "required": ["de", "en"],
+                      "additionalProperties": false
+                    },
+                    "hotkey": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1,
+                          "pattern": "^[A-Za-z0-9]$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["id", "name"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["id", "name", "exclusive", "labels"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["id", "version", "name", "categories", "labelGroups"],
+      "additionalProperties": false
+    },
+    "tags": {
+      "maxItems": 100000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "categoryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "playerIds": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "labelIds": {
+            "maxItems": 256,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["good", "neutral", "bad"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pitchPos": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": ["x", "y"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "createdAt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "updatedAt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "authorId": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "categoryId",
+          "startMs",
+          "endMs",
+          "playerIds",
+          "labelIds",
+          "rating",
+          "pitchPos",
+          "note",
+          "createdAt",
+          "updatedAt",
+          "authorId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tagLinks": {
+      "maxItems": 200000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "fromTagId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "toTagId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["leads_to", "part_of"]
+          },
+          "createdAt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["id", "fromTagId", "toTagId", "kind", "createdAt"],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "fileName": {
+            "type": "string",
+            "maxLength": 260
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "fps": {
+            "type": "object",
+            "properties": {
+              "num": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "den": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              }
+            },
+            "required": ["num", "den"],
+            "additionalProperties": false
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "videoCodec": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "audioCodec": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "offsetMs": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "synced": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "fileName",
+          "durationMs",
+          "fps",
+          "width",
+          "height",
+          "videoCodec",
+          "audioCodec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "milestones": {
+      "maxItems": 1000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "kickoff_1h",
+              "end_1h",
+              "kickoff_2h",
+              "end_2h",
+              "kickoff_et1",
+              "end_et1",
+              "kickoff_et2",
+              "end_et2",
+              "penalties_start",
+              "goal",
+              "card_yellow",
+              "card_red",
+              "substitution"
+            ]
+          },
+          "tMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["home", "away"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "playerIds": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "createdAt": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "updatedAt": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["id", "type", "tMs", "team", "playerIds", "createdAt", "updatedAt"],
+        "additionalProperties": false
+      }
+    },
+    "periodMinutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 60
+    },
+    "recordingGaps": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "lostMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["atMs", "lostMs"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "exportedAt",
+    "app",
+    "project",
+    "match",
+    "template",
+    "tags",
+    "tagLinks",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "title": "OpenFootballAnalyzer project (OFA JSON v1)",
+  "description": "Lossless export of one OFA match project: match, tag template, tags, links."
+}

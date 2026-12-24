@@ -1,0 +1,70 @@
+# Installer (ADR 0013). `pnpm dist` runs scripts/release/dist.ts, which prepares everything here.
+appId: org.openfootballanalyzer.app
+productName: OpenFootballAnalyzer
+copyright: OpenFootballAnalyzer contributors, GPL-3.0-only
+directories:
+  output: release
+  buildResources: build
+# The installed app keeps its data in %APPDATA%/OpenFootballAnalyzer. Development builds stay in
+# %APPDATA%/@ofa/desktop: a newer schema under development must not touch the installed app's data.
+# The name also becomes the install folder: %LOCALAPPDATA%/Programs/OpenFootballAnalyzer.
+extraMetadata:
+  name: OpenFootballAnalyzer
+  productName: OpenFootballAnalyzer
+files:
+  - out/**/*
+  - '!out/renderer/e2e-index.html'
+  - '!**/*.map'
+  # Bundled by Vite. The workspace packages would also ship their sources and tests.
+  - '!node_modules/@ofa/**'
+  - '!node_modules/{@fontsource,@radix-ui,@tanstack}/**'
+  - '!node_modules/{lucide-react,react-dom,react,react-i18next,react-resizable-panels,hls.js}/**'
+  # Only the Windows x64 binary of SQLite.
+  - '!node_modules/better-sqlite3/{deps,src,binding.gyp}{,/**}'
+  - '!node_modules/better-sqlite3/prebuilds/!(win32-x64*)'
+# better-sqlite3 ships prebuilt binaries, nothing to compile.
+npmRebuild: false
+electronLanguages:
+  - de
+  - en-US
+extraResources:
+  - from: ../../vendor/ffmpeg
+    to: ffmpeg
+    filter:
+      - '*.exe'
+      - VERSION.txt
+  - from: ../../vendor/yt-dlp
+    to: yt-dlp
+    filter:
+      - '*.exe'
+      - VERSION.txt
+  - from: ../../LICENSE
+    to: licenses/LICENSE.txt
+  - from: ../../docs/THIRD_PARTY.md
+    to: licenses/THIRD_PARTY.md
+  - from: ../../vendor/yt-dlp/THIRD_PARTY_LICENSES.txt
+    to: licenses/yt-dlp-licenses.txt
+  - from: build/npm-licenses.txt
+    to: licenses/npm-licenses.txt
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: msi
+      arch:
+        - x64
+msi:
+  artifactName: OpenFootballAnalyzer-${version}.${ext}
+  # Per user, without admin rights. NEVER change the upgrade code: Windows would install the next
+  # version next to the old one instead of replacing it.
+  perMachine: false
+  oneClick: true
+  upgradeCode: 'BF3CC5B4-239F-4196-BFC9-6A57FCC19D88'
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  # Only after a manual install; the updater runs with a reduced UI and must not reopen the app.
+  runAfterFinish: true

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<file>
+  <SESSION_INFO>
+    <start_time>2026-12-19T10:00:00.000Z</start_time>
+  </SESSION_INFO>
+  <ALL_INSTANCES>
+    <instance>
+      <ID>1</ID>
+      <start>1.23</start>
+      <end>4.23</end>
+      <code>Cross</code>
+      <label>
+        <group>Foot</group>
+        <text>left</text>
+      </label>
+      <label>
+        <group>Player</group>
+        <text>#7 A</text>
+      </label>
+      <label>
+        <group>Player</group>
+        <text>#10 Müller-Lüdenscheidt</text>
+      </label>
+      <label>
+        <group>Rating</group>
+        <text>bad</text>
+      </label>
+      <label>
+        <group>Zone</group>
+        <text>attacking third · left wing</text>
+      </label>
+      <label>
+        <group>leads to</group>
+        <text>Shot</text>
+      </label>
+      <label>
+        <group>Note</group>
+        <text>Flanke zu hoch</text>
+      </label>
+    </instance>
+    <instance>
+      <ID>2</ID>
+      <start>5.00</start>
+      <end>5.60</end>
+      <code>Shot</code>
+      <label>
+        <group>Foot</group>
+        <text>right</text>
+      </label>
+      <label>
+        <group>Outcome</group>
+        <text>Goal</text>
+      </label>
+      <label>
+        <group>Player</group>
+        <text>#9 B</text>
+      </label>
+      <label>
+        <group>Rating</group>
+        <text>good</text>
+      </label>
+      <label>
+        <group>Zone</group>
+        <text>attacking third · centre</text>
+      </label>
+    </instance>
+    <instance>
+      <ID>3</ID>
+      <start>61.00</start>
+      <end>75.50</end>
+      <code>Pressing</code>
+      <label>
+        <group>Rating</group>
+        <text>neutral</text>
+      </label>
+    </instance>
+  </ALL_INSTANCES>
+  <ROWS>
+    <row>
+      <code>Cross</code>
+      <R>65535</R>
+      <G>0</G>
+      <B>0</B>
+    </row>
+    <row>
+      <code>Shot</code>
+      <R>15677</R>
+      <G>35723</G>
+      <B>65021</B>
+    </row>
+    <row>
+      <code>Pressing</code>
+      <R>8738</R>
+      <G>50629</G>
+      <B>24158</B>
+    </row>
+  </ROWS>
+</file>

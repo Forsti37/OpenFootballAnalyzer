@@ -1,0 +1,128 @@
+# Builds the MSI, tests it like a user and publishes the GitHub release the app updates from.
+# The release becomes visible only at the very end. A published version is never changed: if a step
+# fails after the tag exists, fix it and release the next version.
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  # GPL: the source of the ffmpeg and yt-dlp binaries, once per pair of versions. Runs scripts of
+  # other projects, so this job cannot write to the repo.
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      tag: ${{ steps.look.outputs.tag }}
+      missing: ${{ steps.look.outputs.missing }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - name: Look whether they are published
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          ffmpeg=$(node -p "require('./scripts/ffmpeg/ffmpeg-pin.ts').FFMPEG_PIN.version")
+          ytdlp=$(node -p "require('./scripts/ytdlp/ytdlp-pin.ts').YTDLP_PIN.version")
+          tag="sources-ffmpeg-$ffmpeg-yt-dlp-$ytdlp"
+          draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || echo missing)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$draft" = false ]; then missing=false; else missing=true; fi
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+      - if: steps.look.outputs.missing == 'true'
+        run: bash scripts/release/collect-sources.sh "$RUNNER_TEMP/sources"
+      - if: steps.look.outputs.missing == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: ${{ runner.temp }}/sources
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  msi:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # Otherwise parallel test files unpack it at the same time and fail.
+      - run: pnpm --filter @ofa/desktop exec install-electron
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm ffmpeg:fetch
+      - run: pnpm ytdlp:fetch
+      - run: pnpm dist
+      # Stands in for the next version in the update test; it is never published.
+      - run: pnpm dist --app-version 99.0.0
+      - run: pnpm test:installed
+        timeout-minutes: 9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi
+          path: |
+            apps/desktop/release/*.msi
+            !apps/desktop/release/*-99.0.0.msi
+          if-no-files-found: error
+
+  publish:
+    needs: [sources, msi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: msi, path: msi }
+      - if: needs.sources.outputs.missing == 'true'
+        uses: actions/download-artifact@v4
+        with: { name: sources, path: sources }
+      - name: Publish the sources
+        if: needs.sources.outputs.missing == 'true'
+        env:
+          SOURCES: ${{ needs.sources.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # A draft is left over from an interrupted run.
+          if [ "$(gh release view "$SOURCES" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            gh release delete "$SOURCES" --yes
+          fi
+          # A pre-release is never "latest": the app does not take it for an update.
+          gh release create "$SOURCES" --draft --prerelease --target "$GITHUB_SHA" \
+            --title "Sources of ffmpeg and yt-dlp" \
+            --notes "Source code of the ffmpeg and yt-dlp binaries in our installers (GPL). Join the parts: cat ffmpeg-sources.tar.part* > ffmpeg-sources.tar" \
+            sources/*
+          gh release edit "$SOURCES" --draft=false
+      - name: Publish the release
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          name="OpenFootballAnalyzer-$version.msi"
+          test "$(ls msi)" = "$name"
+          # A second run after a failure: remove the draft of the first one, never a published release.
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            gh release delete "$TAG" --yes
+          fi
+          gh release create "$TAG" --draft --verify-tag --title "OpenFootballAnalyzer $version" \
+            --notes-file "docs/releases/$version.md" "msi/$name"
+          # The app only installs what matches this checksum of GitHub: compare it with our file.
+          digest=$(gh release view "$TAG" --json assets --jq '.assets[0].digest')
+          test "$digest" = "sha256:$(sha256sum "msi/$name" | cut -d' ' -f1)"
+          gh release edit "$TAG" --draft=false --latest

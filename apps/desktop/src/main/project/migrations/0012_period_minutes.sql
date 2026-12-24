@@ -1,0 +1,1 @@
+ALTER TABLE `project_info` ADD `period_minutes` integer DEFAULT 45 NOT NULL;

@@ -1,0 +1,19 @@
+# Normalise all text files to LF in the repo and working tree (Windows included).
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF so cmd/PowerShell 5.1 handle them reliably.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp4 binary
+*.sqlite binary
+
+# Golden CSVs are byte-exact (CRLF row ends, LF inside quoted fields): never normalise.
+packages/interop/test/golden/**/*.csv -text

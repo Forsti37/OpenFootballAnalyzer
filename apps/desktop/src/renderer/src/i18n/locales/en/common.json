@@ -1,0 +1,981 @@
+{
+  "app": {
+    "name": "OpenFootballAnalyzer"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "export": "Export",
+    "openSettings": "Settings",
+    "openHelp": "Help (opens the browser)"
+  },
+  "start": {
+    "title": "Match project",
+    "newProject": "New project",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. U14 vs Rapid II",
+    "create": "Create",
+    "location": "Folder:",
+    "change": "Change…",
+    "open": "Open project…",
+    "recent": "Recent",
+    "recentEmpty": "No projects yet.",
+    "missing": "Unavailable",
+    "forget": "Remove {{name}} from the list"
+  },
+  "project": {
+    "undoFailed": "Undo failed – the project may be read-only.",
+    "redoFailed": "Redo failed – the project may be read-only.",
+    "close": "Close project",
+    "readOnly": "Read-only – another window holds the lock.",
+    "readOnlyBy": "Read-only – opened by {{user}} on {{host}}.",
+    "takeOver": "Take over",
+    "errors": {
+      "invalid_name": "Invalid name – use letters, numbers or spaces.",
+      "exists": "A project with this name already exists in this folder.",
+      "not_found": "Project folder not found.",
+      "not_a_project": "Not a valid OFA project folder.",
+      "failed": "Could not open the project."
+    }
+  },
+  "layout": {
+    "library": "Library",
+    "tagPanel": "Tag panel",
+    "inspector": "Inspector",
+    "inspectorHint": "Select or create a tag to edit players, rating, labels and notes.",
+    "video": "Video",
+    "videoEmpty": "No video loaded yet.",
+    "transport": "Transport",
+    "transportHint": "Playback controls arrive with the player.",
+    "timeline": "Timeline",
+    "miniTimeline": "Timeline",
+    "milestones": "Milestones",
+    "collapseLibrary": "Collapse library",
+    "expandLibrary": "Expand library",
+    "enterFocus": "Focus mode",
+    "exitFocus": "Exit focus mode"
+  },
+  "library": {
+    "back": "Back",
+    "ownTeams": "Own teams",
+    "opponents": "Opponents",
+    "emptyOwnTeams": "No own teams yet – add Kampfmannschaft or U14.",
+    "emptyOpponents": "No opponents yet.",
+    "emptySeasons": "No seasons yet.",
+    "emptyMatches": "No matches in this season.",
+    "search": {
+      "placeholder": "Search opponent, date or competition"
+    },
+    "team": {
+      "addOwn": "Add own team",
+      "addOpponent": "Add opponent",
+      "edit": "Edit",
+      "name": "Name",
+      "shortName": "Short name (max 4)",
+      "color": "Colour",
+      "periodMinutes": "Half (minutes)",
+      "periodMinutesHint": "Default for new matches, {{min}} to {{max}}. Change it in a match with M."
+    },
+    "season": {
+      "add": "Add",
+      "placeholder": "e.g. 2026/27"
+    },
+    "squad": {
+      "open": "Squad",
+      "title": "Squad · {{season}}",
+      "hint": "CSV: number;firstName;lastName;position",
+      "addPlayer": "Add player",
+      "importCsv": "Import CSV…",
+      "csvPreview": "{{count}} rows ready · {{errors}} line errors",
+      "csvLineError": "Line {{line}}: {{message}}",
+      "number": "#",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "positions": "Positions",
+      "remove": "Remove",
+      "empty": "No players yet."
+    },
+    "match": {
+      "new": "New match",
+      "newHint": "{{team}} · {{season}} — creates a project with a squad snapshot.",
+      "create": "Create & open",
+      "date": "Date",
+      "opponent": "Opponent",
+      "noOpponents": "Add an opponent in the library first.",
+      "venueSide": "Home / away",
+      "home": "Home",
+      "away": "Away",
+      "competition": "Competition",
+      "venue": "Venue"
+    },
+    "positions": {
+      "GK": "GK",
+      "CB": "CB",
+      "FB": "FB",
+      "DM": "DM",
+      "CM": "CM",
+      "AM": "AM",
+      "W": "W",
+      "ST": "ST"
+    },
+    "errors": {
+      "not_found": "Entry not found.",
+      "invalid": "Invalid data – please check the fields.",
+      "not_own_team": "Seasons and squads only exist for own teams.",
+      "not_opponent": "Pick an opponent team.",
+      "has_dependencies": "Still in use – remove linked seasons, players or matches first.",
+      "failed": "Could not save – please try again."
+    }
+  },
+  "rating": {
+    "good": "good",
+    "neutral": "neutral",
+    "bad": "bad"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageHint": "Applies to the whole app immediately.",
+    "languageSystem": "System language ({{language}})",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "saveFailed": "Setting not saved – please try again.",
+    "projectsFolder": "Projects folder",
+    "projectsFolderHint": "New projects are created here.",
+    "changeProjectsFolder": "Change…",
+    "quickAssign": "Quick-assign window",
+    "quickAssignHint": "Time after creating a tag to assign players, rating and labels (ms). Video does not pause.",
+    "tabs": {
+      "general": "General",
+      "keymap": "Keyboard"
+    },
+    "keymap": {
+      "resetAll": "Reset all",
+      "export": "Export…",
+      "import": "Import…",
+      "rebind": "Rebind",
+      "reset": "Reset",
+      "unbound": "None",
+      "removeBinding": "Remove binding",
+      "captureHint": "Press a key, mouse button 4/5, or scroll… (Esc cancels)",
+      "conflictPrompt": "{{binding}} is used by {{actions}}. Take it over?",
+      "takeOver": "Take over",
+      "conflictsSummary_one": "{{count}} binding conflict",
+      "conflictsSummary_other": "{{count}} binding conflicts",
+      "saveFailed": "Keymap not saved – please try again.",
+      "exportFailed": "Export failed – please try again.",
+      "importFailed": "Import failed – please try again.",
+      "importErrors": {
+        "invalid-json": "File is not valid JSON.",
+        "wrong-format": "File is not an OFA keymap.",
+        "unsupported-version": "Keymap file version is not supported."
+      },
+      "columns": {
+        "action": "Action",
+        "bindings": "Bindings",
+        "edit": "Edit"
+      }
+    },
+    "drive": {
+      "title": "Google Drive",
+      "status": {
+        "loading": "Loading status …",
+        "notConfigured": "Not set up – enter your own client ID",
+        "notConnected": "Not connected – sign in on the first Drive import",
+        "connected": "Connected as {{account}}"
+      },
+      "sessionOnly": "Sign-in lasts only until the app is closed.",
+      "signOut": "Sign out",
+      "clientId": "Own client ID",
+      "clientSecret": "Client secret",
+      "clientIdInvalid": "Invalid format – expected: …apps.googleusercontent.com",
+      "clientSave": "Save",
+      "clientReset": "Reset",
+      "customActive": "Own client ID active",
+      "hint": "Without a bundled ID: create your own OAuth client (desktop app), see Help → Google Drive. Saving signs you out.",
+      "failed": "Google Drive setting not saved – please try again."
+    },
+    "webstream": {
+      "title": "Stream websites",
+      "clear": "Delete web sign-ins",
+      "hint": "Deletes saved sign-ins of the stream websites on this PC.",
+      "confirmTitle": "Delete web sign-ins?",
+      "confirmBody": "You will have to sign in to the stream websites again. Running recordings are not affected.",
+      "confirm": "Delete sign-ins",
+      "done": "Sign-ins deleted.",
+      "failed": "Could not delete the sign-ins – please try again."
+    },
+    "diagnostics": {
+      "title": "Troubleshooting",
+      "crashReports": "Keep crash reports",
+      "export": "Export diagnostics …",
+      "saved": "Saved.",
+      "failed": "The file could not be saved. Choose another folder.",
+      "settingFailed": "The setting could not be saved.",
+      "hint": "OFA never sends anything by itself. After a crash you can read the report and decide whether to share it. Paths, user name and credentials are removed."
+    },
+    "updates": {
+      "title": "Updates",
+      "version": "Installed version:",
+      "automatic": "Download automatically and install on quit",
+      "check": "Check now",
+      "notes": "New in version {{version}}",
+      "hint": "OFA asks GitHub once a day. It neither checks nor downloads during a recording.",
+      "phase": {
+        "unsupported": "Only in the installed app.",
+        "checking": "Checking …",
+        "upToDate": "OFA is up to date.",
+        "downloading": "Downloading version {{version}} …",
+        "ready": "Version {{version}} will be installed when you quit."
+      },
+      "error": {
+        "offline": "GitHub cannot be reached. Check the internet connection.",
+        "recording": "A recording is running. Check again afterwards.",
+        "damaged": "The downloaded file was damaged and has been deleted. Check again later.",
+        "install": "The installation failed three times. Please download the new version from GitHub and install it yourself.",
+        "failed": "The update could not be downloaded. Check again later."
+      }
+    }
+  },
+  "keymap": {
+    "scopes": {
+      "global": "Global",
+      "player": "Player",
+      "align": "Align angles",
+      "tagging": "Tagging",
+      "presentation": "Presentation"
+    },
+    "binding": {
+      "Ctrl": "Ctrl",
+      "Alt": "Alt",
+      "Shift": "Shift",
+      "Meta": "Meta",
+      "Space": "Space",
+      "Enter": "Enter",
+      "Escape": "Esc",
+      "Backspace": "Backspace",
+      "Delete": "Delete",
+      "PageUp": "Page up",
+      "PageDown": "Page down",
+      "End": "End",
+      "Home": "Home",
+      "Wheel": "Wheel",
+      "Mouse4": "Mouse 4",
+      "Mouse5": "Mouse 5"
+    },
+    "actions": {
+      "view": {
+        "focusMode": "Focus mode",
+        "presentationMode": "Presentation mode"
+      },
+      "edit": {
+        "undo": "Undo",
+        "redo": "Redo"
+      },
+      "player": {
+        "playPause": "Play / pause",
+        "shuttleBack": "Shuttle back",
+        "shuttleForward": "Shuttle forward",
+        "seekBack5": "Seek −5 s",
+        "seekForward5": "Seek +5 s",
+        "seekBack10": "Seek −10 s",
+        "seekForward10": "Seek +10 s",
+        "seekBack30": "Seek −30 s",
+        "frameBack": "Frame back",
+        "frameForward": "Frame forward",
+        "backToLive": "Back to LIVE",
+        "speed025": "Speed 0.25×",
+        "speed05": "Speed 0.5×",
+        "speed1": "Speed 1×",
+        "speed2": "Speed 2×",
+        "angle1": "Angle 1",
+        "angle2": "Angle 2",
+        "angle3": "Angle 3",
+        "angle4": "Angle 4",
+        "previousMilestone": "Previous milestone",
+        "nextMilestone": "Next milestone",
+        "togglePip": "Picture-in-picture",
+        "toggleClockOverlay": "Toggle match clock",
+        "toggleScoreOverlay": "Toggle score overlay",
+        "scrub": "Scrub (wheel)",
+        "zoomTimeline": "Zoom timeline",
+        "timelineZoomIn": "Zoom timeline in",
+        "timelineZoomOut": "Zoom timeline out",
+        "timelineFit": "Whole match in timeline"
+      },
+      "align": {
+        "sameMoment": "Same moment",
+        "frameBack": "Angle back 1 frame",
+        "frameForward": "Angle forward 1 frame",
+        "back100": "Angle back 100 ms",
+        "forward100": "Angle forward 100 ms"
+      },
+      "tagging": {
+        "rateGood": "Rate good",
+        "rateNeutral": "Rate neutral",
+        "rateBad": "Rate bad",
+        "closeOpenTag": "Close open tag",
+        "deleteLastTag": "Delete last tag",
+        "linkPrevious": "Link to previous tag",
+        "milestoneMenu": "Milestone menu"
+      }
+    }
+  },
+  "player": {
+    "codecWarning": "Unusual codecs ({{video}} / {{audio}}). Prefer H.264/AAC for reliable seeking.",
+    "noAudio": "no audio",
+    "shuttle": "Shuttle {{direction}} {{rate}}",
+    "transport": {
+      "seekBack30": "−30",
+      "seekBack10": "−10",
+      "seekBack5": "−5",
+      "seekForward5": "+5",
+      "frameBack": "‹",
+      "frameForward": "›"
+    },
+    "import": {
+      "open": "Import video…",
+      "title": "Import local video",
+      "description": "MP4 (H.264/AAC) works best. The file can be copied into the project.",
+      "copyIntoProject": "Copy into project",
+      "chooseFile": "Choose file…",
+      "dropHint": "Drop a video file here, or choose one.",
+      "progress": "Copy progress",
+      "errors": {
+        "no_project": "Open a project first.",
+        "read_only": "Project is read-only.",
+        "not_found": "File not found.",
+        "not_a_file": "Not a file.",
+        "probe_failed": "Could not read the video (ffprobe).",
+        "copy_failed": "Could not copy the file.",
+        "failed": "Import failed."
+      },
+      "drive": {
+        "open": "From Google Drive",
+        "pending": "Waiting for the browser … – pick the videos in Google Drive.",
+        "errors": {
+          "not_configured": "Google Drive is not set up – enter a client ID in Settings, see the guide.",
+          "not_connected": "Not connected to Google – please sign in again.",
+          "auth_failed": "Google sign-in failed – please try again.",
+          "offline": "Cannot reach Google – check your internet connection and try again.",
+          "not_found": "Video not found in Google Drive or no access.",
+          "cancelled": "Selection cancelled.",
+          "timeout": "Selection took too long – please start again.",
+          "failed": "Google Drive import failed – please try again.",
+          "no_project": "Open a project first.",
+          "read_only": "Project is read-only.",
+          "not_video": "Not a video file.",
+          "probe_failed": "Video could not be read."
+        }
+      },
+      "youtube": {
+        "label": "YouTube link",
+        "placeholder": "Paste a public or unlisted YouTube URL",
+        "add": "Add",
+        "invalid": "Not a valid YouTube link.",
+        "errors": {
+          "no_project": "Open a project first.",
+          "read_only": "Project is read-only.",
+          "invalid": "Not a valid YouTube link."
+        }
+      }
+    },
+    "angle": {
+      "group": "Camera angles",
+      "more": "More…",
+      "notAligned": "not aligned",
+      "noPicture": "{{angle}} has no picture here.",
+      "badge": "Camera angle: {{angle}}",
+      "rename": "Rename angle",
+      "renameTitle": "Rename angle",
+      "name": "Name",
+      "suggestions": {
+        "ball": "Ball",
+        "wide": "Wide",
+        "behindGoal": "Behind goal"
+      },
+      "makePrimary": "Use as main video",
+      "makePrimaryHint": "The main video sets time 0. You can only change it while there are no tags or milestones.",
+      "errors": {
+        "no_project": "No project is open. Open a project and try again.",
+        "read_only": "The project is read-only. Take it over before editing.",
+        "not_found": "This angle no longer exists. Close the dialog and pick another one.",
+        "is_primary": "This is already the main video. Pick a different angle for that.",
+        "has_tags": "There are tags or milestones that would shift. Delete them first or keep the main video.",
+        "failed": "Saving failed. Try again."
+      }
+    },
+    "source": {
+      "driveStream": "Drive · Stream",
+      "driveLocal": "Drive · local",
+      "youtubeStream": "YouTube",
+      "youtubeLocal": "YouTube · local",
+      "download": "Download",
+      "downloadLocal": "Download local copy",
+      "downloading": "Download progress",
+      "rightsTitle": "Download local copy",
+      "rightsBody": "Only download videos you have the rights to use.",
+      "rightsConfirm": "Download",
+      "rightsSkip": "Don't ask again for this project",
+      "downloadErrors": {
+        "no_project": "Open a project first.",
+        "read_only": "Project is read-only.",
+        "not_found": "Source not found.",
+        "not_drive": "Source does not come from Google Drive.",
+        "not_remote": "This source cannot be downloaded.",
+        "already_local": "Video is already stored in the project.",
+        "busy": "Download is already running.",
+        "unavailable": "Video is unavailable or embedding is not allowed.",
+        "private": "Video is private – only public and unlisted videos work.",
+        "offline": "YouTube unreachable – check your internet connection.",
+        "failed": "Download failed – check your internet connection and try again."
+      }
+    },
+    "videoError": {
+      "drive": "Drive unreachable – check your internet connection or download the video.",
+      "youtube": "YouTube unreachable – check your internet connection or download a local copy.",
+      "youtubeEmbed": "Video is private, removed, or embedding is not allowed.",
+      "local": "Video could not be played – check the file or import it again.",
+      "retry": "Try again",
+      "live": "Live recording could not be played – recording continues, try again."
+    },
+    "youtubeFrameHint": "Frame step is not available for YouTube sources.",
+    "align": {
+      "open": "Align",
+      "title": "Align {{angle}}",
+      "stepFind": "Set both videos to the same moment, e.g. kick-off. Then press “Same moment”.",
+      "stepCheck": "Both now run together. Play and shift the angle until they match exactly.",
+      "main": "Main video",
+      "angle": "New angle",
+      "select": "Control and hear {{angle}}",
+      "position": "Position in {{angle}}",
+      "sameMoment": "Same moment",
+      "unlink": "Set again",
+      "frames": "{{frames}} frame",
+      "nudge": "Shift the angle",
+      "offset": "Offset",
+      "noPicture": "No picture here",
+      "playPause": "Play/pause",
+      "save": "Save",
+      "videoError": "{{angle}} cannot be played. Close this view and check the file.",
+      "afterRecording": "Aligning works after the recording",
+      "downloadFirst": "To align, download the YouTube video first"
+    },
+    "pip": {
+      "toggle": "Picture-in-picture",
+      "swap": "Show {{angle}} big",
+      "afterRecording": "Picture-in-picture works after the recording",
+      "downloadFirst": "For picture-in-picture, download the YouTube video first",
+      "failed": "{{angle}} cannot be loaded. Show it big to try again."
+    }
+  },
+  "tag": {
+    "template": "Template",
+    "categories": "Categories",
+    "noTemplates": "No templates",
+    "emptyActive": "Choose a template to show tag buttons.",
+    "editTemplate": "Edit template",
+    "import": "Import JSON",
+    "open": "open",
+    "toastUndo": "Ctrl+Z undo",
+    "assign": {
+      "digits": "type #…",
+      "esc": "close"
+    },
+    "inspector": {
+      "rating": "Rating",
+      "players": "Players",
+      "labels": "Labels",
+      "note": "Note"
+    },
+    "editor": {
+      "title": "Tag template",
+      "description": "Categories, hotkeys, modes and labels for the tag panel.",
+      "loading": "Loading…",
+      "nameDe": "Name (DE)",
+      "nameEn": "Name (EN)",
+      "builtinHint": "Starter template — saving updates this install’s copy; use Duplicate for a personal variant.",
+      "hotkeyOverlap": "Hotkey overlap: {{list}} — the label wins during quick-assign.",
+      "addCategory": "Add category",
+      "removeCategory": "Remove category",
+      "pickCategory": "Select a category to edit.",
+      "hotkey": "Hotkey",
+      "color": "Colour",
+      "mode": "Mode",
+      "modeFixed": "Fixed (lead / lag)",
+      "modeStartStop": "Start / stop",
+      "leadMs": "Lead (ms)",
+      "lagMs": "Lag (ms)",
+      "askPlayer": "Ask for player",
+      "askRating": "Ask for rating",
+      "labelGroups": "Label groups",
+      "noLabelGroups": "No label groups in this template.",
+      "duplicate": "Duplicate as new",
+      "importPlaceholder": "Paste a TagTemplate JSON document…",
+      "applyImport": "Import into editor"
+    },
+    "errors": {
+      "invalid": "Invalid template.",
+      "not_found": "Template not found.",
+      "builtin_delete": "Starter templates cannot be deleted.",
+      "no_project": "Open a project first.",
+      "read_only": "Project is read-only.",
+      "failed": "Template action failed."
+    },
+    "links": {
+      "title": "Links",
+      "none": "No links – Ctrl+L links to the previous tag.",
+      "leads_to": "leads to",
+      "part_of": "part of",
+      "leadsFrom": "comes from",
+      "contains": "contains",
+      "remove": "Remove link",
+      "add": "Link with…",
+      "kind": "Kind",
+      "addButton": "Link",
+      "alreadyLinked": "{{from}} → {{to}} is already linked",
+      "noPrevious": "No previous tag to link"
+    }
+  },
+  "timeline": {
+    "ruler": "Time ruler – click or drag to seek",
+    "other": "Other",
+    "noVideo": "Load a video to use the timeline.",
+    "noMilestones": "No milestones yet – press M",
+    "trimStart": "Move start of {{name}}",
+    "trimEnd": "Move end of {{name}}",
+    "tag": "{{name}} at {{time}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Whole match"
+  },
+  "sidePanel": {
+    "tabs": "Side panel",
+    "library": "Library",
+    "tags": "Tags",
+    "stats": "Stats"
+  },
+  "tagList": {
+    "title": "Tag list",
+    "empty": "No tags yet – tag with the hotkeys in the tag panel.",
+    "noMatch": "No tag matches the filter.",
+    "count": "{{shown}} of {{total}}",
+    "sort": "Sort",
+    "sortTime": "Time",
+    "sortCategory": "Category",
+    "sortRating": "Rating",
+    "columns": "Columns",
+    "colPlayers": "Players",
+    "colLabels": "Labels",
+    "colNote": "Note",
+    "editNote": "Edit note (click, Enter or F2)",
+    "notePlaceholder": "Note…",
+    "row": "{{category}} at {{time}}",
+    "colRating": "Rating",
+    "videoTime": "Video time {{time}}"
+  },
+  "filter": {
+    "search": "Search (note, category, player, label)",
+    "toggle": "Filters",
+    "clear": "Clear filters",
+    "categories": "Categories",
+    "ratings": "Rating",
+    "unrated": "none",
+    "players": "Players",
+    "labels": "Labels",
+    "from": "From (mm:ss)",
+    "to": "To (mm:ss)",
+    "invalidTime": "Enter time as mm:ss",
+    "saved": "Saved filters",
+    "savedNone": "Saved filters…",
+    "saveAs": "Save as…",
+    "saveName": "Filter name",
+    "save": "Save",
+    "delete": "Delete saved filter",
+    "active": "{{count}} filters active",
+    "rangeInverted": "\"From\" is after \"To\" – no tag can match.",
+    "overwrite": "Overwrite",
+    "overwriteHint": "\"{{name}}\" already exists – saving overwrites that filter.",
+    "zones": "Pitch zones",
+    "links": "Links",
+    "linkedAll": "all",
+    "linkedOnly": "linked only",
+    "unlinkedOnly": "unlinked only",
+    "leadsTo": "leads to category",
+    "selection": "Selection from stats ({{count}})",
+    "selectionRemove": "Remove selection from stats ({{count}} tags)",
+    "periods": "Period"
+  },
+  "pitch": {
+    "title": "Position",
+    "none": "no position",
+    "clear": "Remove position",
+    "roleDescription": "pitch",
+    "keyboardHint": "Arrow keys move, Delete clears.",
+    "thirds": {
+      "defensive": "defensive third",
+      "middle": "middle third",
+      "attacking": "attacking third"
+    },
+    "channels": {
+      "leftWing": "left wing",
+      "leftHalf": "left half-space",
+      "centre": "centre",
+      "rightHalf": "right half-space",
+      "rightWing": "right wing"
+    }
+  },
+  "stats": {
+    "title": "Stats matrix",
+    "rows": "Rows",
+    "columns": "Columns",
+    "rowsPlayers": "Players",
+    "rowsCategories": "Categories",
+    "colsCategories": "Categories",
+    "colsLabels": "Labels",
+    "colsRating": "Rating",
+    "axisPlayers": "Player",
+    "axisCategories": "Category",
+    "axisLabels": "Label",
+    "axisRating": "Rating",
+    "nonePlayer": "no player",
+    "noneCategory": "no category",
+    "noneLabel": "no label",
+    "noneRating": "no rating",
+    "total": "Total",
+    "count": "{{count}} tags",
+    "countFiltered": "{{count}} tags (filtered)",
+    "empty": "No tags yet – the matrix fills up as you tag.",
+    "cell": "{{row}} × {{column}}: {{count}}",
+    "playCell": "Play {{label}}",
+    "playAll": "Play all clips",
+    "stop": "Stop playback",
+    "exportCsv": "Export as CSV",
+    "fileName": "stats"
+  },
+  "interop": {
+    "menu": "Project menu",
+    "export": {
+      "ofa": "Export as OFA JSON",
+      "sportscode": "Export as Sportscode XML…",
+      "tagsCsv": "Export tags as CSV…",
+      "done": "Exported: {{name}}",
+      "errors": {
+        "no_project": "No project open – nothing to export.",
+        "no_template": "This project has no tag template yet – pick a template first.",
+        "write_failed": "Export failed – the file could not be written. Pick another folder?"
+      }
+    },
+    "import": {
+      "button": "Import project from OFA JSON",
+      "tags_one": "{{count}} tag",
+      "tags_other": "{{count}} tags",
+      "links_one": "{{count}} link",
+      "links_other": "{{count}} links",
+      "template": "template added",
+      "warnings_one": "{{count}} warning",
+      "warnings_other": "{{count}} warnings",
+      "errors": {
+        "read_failed": "The file could not be read.",
+        "too_large": "The file is too large to import.",
+        "invalid_json": "Not a valid OFA JSON file.",
+        "not_ofa": "Not a valid OFA JSON file.",
+        "newer_version": "This file comes from a newer OFA version – please update OFA.",
+        "invalid": "Not a valid OFA JSON file.",
+        "create_failed": "The project could not be created – check the projects folder."
+      },
+      "done": "Imported: {{summary}}"
+    },
+    "importSportscode": {
+      "button": "Import Sportscode XML",
+      "tags_one": "{{count}} tag",
+      "tags_other": "{{count}} tags",
+      "categories_one": "{{count}} category",
+      "categories_other": "{{count}} categories",
+      "errors": {
+        "read_failed": "The file could not be read.",
+        "too_large": "The file is too large to import.",
+        "invalid_xml": "Not a valid XML file.",
+        "not_sportscode": "Not a Sportscode XML file.",
+        "invalid": "The Sportscode file could not be imported.",
+        "create_failed": "The project could not be created – check the projects folder."
+      }
+    },
+    "sportscode": {
+      "title": "Export Sportscode XML",
+      "description": "For Nacsport, Once and Hudl Sportscode. Times from video start.",
+      "scope": "Scope",
+      "scopeAll_one": "All tags ({{count}})",
+      "scopeAll_other": "All tags ({{count}})",
+      "scopeFilter_one": "Current filter ({{count}} tag)",
+      "scopeFilter_other": "Current filter ({{count}} tags)",
+      "scopeFilterHint": "No filter active.",
+      "language": "Language of names",
+      "groups": "Label groups",
+      "group": {
+        "players": "Players",
+        "rating": "Rating",
+        "zone": "Zone",
+        "leadsTo": "“leads to”",
+        "note": "Note"
+      },
+      "anonymise": "Shirt numbers only (remove names)",
+      "anonymiseHint": "For files shared outside the club, e.g. youth players.",
+      "submit": "Export",
+      "anonymiseNoteWarning": "Notes are exported as written – check them for names before sharing, or untick “Note”."
+    },
+    "tagsCsv": {
+      "title": "Export tags as CSV",
+      "description": "One row per tag. Times from video start.",
+      "scope": "Scope",
+      "scopeAll_one": "All tags ({{count}})",
+      "scopeAll_other": "All tags ({{count}})",
+      "scopeFilter_one": "Current filter ({{count}} tag)",
+      "scopeFilter_other": "Current filter ({{count}} tags)",
+      "scopeFilterHint": "No filter active.",
+      "language": "Language of names",
+      "submit": "Export"
+    },
+    "timeBase": {
+      "title": "Time 0:00",
+      "video": "Start of the video",
+      "kickoff": "Kick-off",
+      "hint": "Choose kick-off when the video in the other program starts with it. Anything earlier becomes 0:00.",
+      "noKickoff": "Kick-off is available once it is set: M, then Enter."
+    }
+  },
+  "live": {
+    "badge": "LIVE",
+    "rec": "rec",
+    "stop": "Stop recording",
+    "stopFailed": "Could not stop – please try again.",
+    "stopConfirmTitle": "Stop recording?",
+    "stopConfirmBody": "The recording ends and is saved as MP4. Tags are kept.",
+    "finalizing": "Saving as MP4…",
+    "lowDisk": "Low disk space: {{gb}} GB free – recording continues.",
+    "start": {
+      "label": "Live stream (link)",
+      "placeholder": "Paste an HLS link (.m3u8) or rtsp://",
+      "button": "Start recording",
+      "hint": "The stream is recorded locally in the project. Only streams you are allowed to watch.",
+      "errors": {
+        "invalid": "Not a valid stream link (https://…m3u8 or rtsp://).",
+        "no_project": "Open a project first.",
+        "read_only": "Project is read-only.",
+        "disk_full": "Not enough disk space to record.",
+        "unreachable": "Stream unreachable – check the link and your connection.",
+        "no_ffmpeg": "ffmpeg not found – reinstall the app."
+      }
+    },
+    "deleteSegments": {
+      "action": "Delete segments",
+      "title": "Delete segments?",
+      "body": "The MP4 file is kept. The raw recording segments are deleted permanently to free disk space.",
+      "confirm": "Delete permanently",
+      "freed": "{{mb}} MB freed.",
+      "failed": "Could not delete the segments."
+    },
+    "reconnecting": "Connection lost – reconnecting …",
+    "ended": {
+      "connectionLost": "No connection to the stream for 10 minutes. The recording is being saved as MP4.",
+      "streamChanged": "The stream came back with a different picture format. The part so far is saved – start a new recording for the rest."
+    },
+    "recovery": {
+      "closed": "OFA was closed during a recording.",
+      "saved": "Saved:",
+      "tags": "All tags are kept.",
+      "resume": "Continue recording",
+      "save": "Only save",
+      "noResumeWindow": "A window recording cannot be continued.",
+      "noResumeAddress": "The stream address is no longer known on this PC.",
+      "errors": {
+        "no_project": "No project open.",
+        "read_only": "Project is read-only.",
+        "disk_full": "Not enough disk space – free some space and try again.",
+        "no_ffmpeg": "ffmpeg not found – reinstall the app.",
+        "not_recoverable": "There is nothing left to recover here.",
+        "busy": "The recording files are not fully available right now. Wait a moment and try again.",
+        "no_address": "The stream address is no longer known – choose “Only save”.",
+        "failed": "Recovery failed – please try again."
+      }
+    },
+    "gap": {
+      "label": "Gap {{duration}}",
+      "open": "Gap …",
+      "aria": "{{gap}} at {{position}} – jump there"
+    }
+  },
+  "webstream": {
+    "label": "Stream website",
+    "placeholder": "https://… page with the match",
+    "button": "Open page",
+    "hint": "Sign in in the new window and start the match – detected streams appear here.",
+    "openErrors": {
+      "invalid": "Not a valid link (https://…).",
+      "no_project": "Open a project first.",
+      "read_only": "Project is read-only.",
+      "failed": "Could not open the page – please try again."
+    },
+    "panel": {
+      "title": "Stream website: {{host}}",
+      "titleNoHost": "Stream website",
+      "close": "Close window",
+      "dismiss": "Dismiss",
+      "empty": "No stream detected yet – start the match on the page.",
+      "record": "Start recording",
+      "recording": "Starting recording …",
+      "drm": "Copy-protected (DRM) – cannot be recorded directly.",
+      "best": "best quality",
+      "unnamed": "Stream {{n}}",
+      "selectHint": "Pick the streams to record.",
+      "captureHint": "No recordable stream? Capture the window instead – copy-protected video can stay black."
+    },
+    "recordErrors": {
+      "partial_one": "{{count}} stream could not be started.",
+      "partial_other": "{{count}} streams could not be started.",
+      "no_project": "Open a project first.",
+      "read_only": "Project is read-only.",
+      "not_found": "Stream no longer available – restart the match on the page.",
+      "drm": "Copy-protected stream – cannot be recorded.",
+      "disk_full": "Not enough disk space for a recording.",
+      "unreachable": "Stream unreachable – check the page and your internet, then try again.",
+      "no_ffmpeg": "ffmpeg was not found – reinstall the app.",
+      "failed": "Could not start the recording – please try again."
+    }
+  },
+  "windowCapture": {
+    "title": "Record a window",
+    "open": "Record window",
+    "importHint": "If there is no stream link: capture a window on this PC.",
+    "description": "The selected window is recorded locally in the project. Only content you are allowed to watch.",
+    "windows": "Windows",
+    "refresh": "Refresh list",
+    "loading": "Looking for windows …",
+    "empty": "No window found – open the window with the match and refresh the list.",
+    "listFailed": "Could not load the window list – please refresh.",
+    "noPreview": "No preview",
+    "webstream": "Stream website",
+    "audio": "Record PC sound",
+    "audioHint": "This records the sound of the whole PC, including notifications. OFA is muted meanwhile.",
+    "fps": "Frame rate",
+    "hintVisible": "Keep the window at least partly visible and do not minimise it. The stream website may be covered, but not minimised either.",
+    "hintDrm": "Copy-protected video can stay black.",
+    "start": "Start recording",
+    "starting": "Starting recording …",
+    "errors": {
+      "no_project": "Open a project first.",
+      "read_only": "Project is read-only.",
+      "disk_full": "Not enough disk space to record – free some space and start again.",
+      "no_ffmpeg": "ffmpeg was not found – reinstall the app.",
+      "not_found": "Window no longer available – the list was refreshed, please pick again.",
+      "busy": "A window recording is already running – stop it first.",
+      "capture_failed": "Could not record the window – make it visible and try again."
+    },
+    "stalled": "No new picture – keep the window visible and do not minimise it. Recording continues.",
+    "noAudio": "Recording without sound: no sound output found.",
+    "closed": "The window was closed – recording stopped and is being saved as MP4.",
+    "failed": "Window recording aborted – what was recorded is saved as MP4. Pick the window again to continue recording.",
+    "dismiss": "Dismiss",
+    "notSaved": "Could not create the MP4 – the recording stays in the project and can still be played there.",
+    "appMuted": "OFA muted (recording PC sound)",
+    "recording": "Window recording"
+  },
+  "milestone": {
+    "menuTitle": "Milestone at {{time}}",
+    "moves": "Already set. Choosing it again moves it here.",
+    "teamTitle": "{{type}}: which team?",
+    "typeNumber": "Type the shirt number or pick a player",
+    "unknownNumber": "#{{number}} is not available",
+    "confirmNumber": "#{{number}}: Enter to save",
+    "changePlayers": "Change team/player",
+    "delete": "Delete",
+    "deleteKey": "Del",
+    "failed": "Saving failed. Check that the project is open and not read-only.",
+    "side": {
+      "home": "Home",
+      "away": "Away"
+    },
+    "key": {
+      "goal": "G",
+      "card_yellow": "Y",
+      "card_red": "R",
+      "substitution": "S"
+    },
+    "who": {
+      "scorer": "Who scored?",
+      "player": "Which player?",
+      "out": "Who goes off?",
+      "in": "Who comes on?"
+    },
+    "nobody": {
+      "scorer": "No scorer",
+      "player": "No player",
+      "out": "No player",
+      "in": "No substitute"
+    },
+    "type": {
+      "kickoff_1h": "Kick-off 1st half",
+      "end_1h": "End of 1st half",
+      "kickoff_2h": "Kick-off 2nd half",
+      "end_2h": "End of 2nd half",
+      "kickoff_et1": "Kick-off extra time 1",
+      "end_et1": "End of extra time 1",
+      "kickoff_et2": "Kick-off extra time 2",
+      "end_et2": "End of extra time 2",
+      "penalties_start": "Penalty shoot-out",
+      "goal": "Goal",
+      "card_yellow": "Yellow card",
+      "card_red": "Red card",
+      "substitution": "Substitution"
+    }
+  },
+  "match": {
+    "needsKickoff": "Clock and score appear after the kick-off – press M",
+    "clock": {
+      "on": "Match clock on",
+      "off": "Match clock off"
+    },
+    "score": {
+      "on": "Score on",
+      "off": "Score off"
+    },
+    "side": {
+      "home": "HOME",
+      "away": "AWAY"
+    },
+    "stopped": {
+      "break": "Break",
+      "end": "End"
+    },
+    "period": {
+      "1H": "1H",
+      "2H": "2H",
+      "ET1": "ET1",
+      "ET2": "ET2",
+      "PEN": "PEN"
+    },
+    "periodLong": {
+      "1H": "1st half",
+      "2H": "2nd half",
+      "ET1": "Extra time 1",
+      "ET2": "Extra time 2",
+      "PEN": "Penalty shoot-out"
+    },
+    "periodLength": "Half in this match",
+    "minutes": "minutes",
+    "minutesRange": "{{min}} to {{max}} minutes"
+  },
+  "diagnostics": {
+    "crash": {
+      "banner": "OFA had a serious error last time.",
+      "view": "View report",
+      "dismiss": "Discard",
+      "dialogTitle": "Crash report",
+      "dialogHint": "This is the whole report. “Report on GitHub” copies it and opens an empty, public issue in the browser. Paste it there with Ctrl+V.",
+      "github": "Report on GitHub"
+    }
+  }
+}

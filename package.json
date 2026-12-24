@@ -1,0 +1,44 @@
+{
+  "name": "openfootballanalyzer",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ofa/desktop dev",
+    "build": "pnpm --filter @ofa/desktop build",
+    "dist": "node scripts/release/dist.ts",
+    "typecheck": "pnpm -r --parallel typecheck && tsc -p scripts",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "eslint . --fix && prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @ofa/desktop test:e2e",
+    "test:installed": "pnpm --filter @ofa/desktop test:installed",
+    "guide:screenshots": "pnpm --filter @ofa/desktop guide:screenshots",
+    "licenses:check": "node scripts/licenses/check-licenses.ts",
+    "ffmpeg:fetch": "node scripts/ffmpeg/fetch-ffmpeg.ts",
+    "ytdlp:fetch": "node scripts/ytdlp/fetch-ytdlp.ts",
+    "mediamtx:fetch": "node scripts/mediamtx/fetch-mediamtx.mjs",
+    "ffmpeg:fixture": "node scripts/ffmpeg/generate-testsrc-fixture.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/spdx-expression-parse": "4.0.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "spdx-expression-parse": "5.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

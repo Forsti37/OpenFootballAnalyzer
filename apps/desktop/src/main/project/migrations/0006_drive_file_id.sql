@@ -1,0 +1,1 @@
+ALTER TABLE `video_sources` ADD `drive_file_id` text;

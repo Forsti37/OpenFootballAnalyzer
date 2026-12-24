@@ -1,0 +1,183 @@
+{
+  "id": "starter-torwart",
+  "version": 1,
+  "name": { "de": "Torwart", "en": "Goalkeeper" },
+  "labelGroups": [
+    {
+      "id": "lg-gk-action",
+      "name": { "de": "Aktion", "en": "Action" },
+      "exclusive": true,
+      "labels": [
+        { "id": "catch", "name": { "de": "Fang", "en": "Catch" }, "hotkey": null },
+        { "id": "parry", "name": { "de": "Abwehr", "en": "Parry" }, "hotkey": null },
+        { "id": "tip", "name": { "de": "Ablenken", "en": "Tip over" }, "hotkey": null }
+      ]
+    },
+    {
+      "id": "lg-dist",
+      "name": { "de": "Abspiel", "en": "Distribution" },
+      "exclusive": true,
+      "labels": [
+        { "id": "short", "name": { "de": "Kurz", "en": "Short" }, "hotkey": null },
+        { "id": "long", "name": { "de": "Lang", "en": "Long" }, "hotkey": null },
+        { "id": "switch", "name": { "de": "Seite", "en": "Switch" }, "hotkey": null }
+      ]
+    },
+    {
+      "id": "lg-body",
+      "name": { "de": "Technik", "en": "Technique" },
+      "exclusive": true,
+      "labels": [
+        { "id": "hands", "name": { "de": "Hände", "en": "Hands" }, "hotkey": null },
+        { "id": "feet", "name": { "de": "Fuß", "en": "Feet" }, "hotkey": null },
+        { "id": "dive", "name": { "de": "Hecht", "en": "Dive" }, "hotkey": null }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "save",
+      "name": { "de": "Parade", "en": "Save" },
+      "color": "#3D8BFD",
+      "hotkey": "Q",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "claim",
+      "name": { "de": "Fang", "en": "Claim" },
+      "color": "#14B8A6",
+      "hotkey": "W",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 4000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "punch",
+      "name": { "de": "Faustabwehr", "en": "Punch" },
+      "color": "#A855F7",
+      "hotkey": "E",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 4000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "gk-1v1",
+      "name": { "de": "1-gegen-1", "en": "1v1" },
+      "color": "#EF4444",
+      "hotkey": "R",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "kick-dist",
+      "name": { "de": "Abschlag", "en": "Kick" },
+      "color": "#F59E0B",
+      "hotkey": "T",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "throw-dist",
+      "name": { "de": "Abwurf", "en": "Throw" },
+      "color": "#84CC16",
+      "hotkey": "A",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 4000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "play-out",
+      "name": { "de": "Mitspielen", "en": "Playing out" },
+      "color": "#38BDF8",
+      "hotkey": "D",
+      "mode": "startstop",
+      "leadMs": 0,
+      "lagMs": 0,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": true
+    },
+    {
+      "id": "positioning",
+      "name": { "de": "Stellung", "en": "Positioning" },
+      "color": "#EAB308",
+      "hotkey": "F",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 3000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": true
+    },
+    {
+      "id": "error",
+      "name": { "de": "Fehler", "en": "Error" },
+      "color": "#FB7185",
+      "hotkey": "G",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "sweep",
+      "name": { "de": "Herauslaufen", "en": "Sweeper action" },
+      "color": "#22D3EE",
+      "hotkey": "H",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "cross-claim",
+      "name": { "de": "Here abfangen", "en": "Claim cross" },
+      "color": "#EC4899",
+      "hotkey": "B",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "note",
+      "name": { "de": "Notiz", "en": "Note" },
+      "color": "#8B949E",
+      "hotkey": "N",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 2000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": false
+    }
+  ]
+}

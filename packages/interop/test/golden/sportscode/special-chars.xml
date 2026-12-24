@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<file>
+  <SESSION_INFO>
+    <start_time>2026-12-19T10:00:00.000Z</start_time>
+  </SESSION_INFO>
+  <ALL_INSTANCES>
+    <instance>
+      <ID>1</ID>
+      <start>1.00</start>
+      <end>2.00</end>
+      <code>Flanke &lt;A&amp;B&gt;</code>
+      <label>
+        <group>Spieler</group>
+        <text>#10 Müller-Lüdenscheidt</text>
+      </label>
+      <label>
+        <group>Notiz</group>
+        <text>Zeile &lt;1&gt; &amp; &quot;zwei&quot; &apos;drei&apos;
+Ñandú 日本 😀</text>
+      </label>
+    </instance>
+    <instance>
+      <ID>2</ID>
+      <start>3.00</start>
+      <end>3.00</end>
+      <code>unbekannt</code>
+    </instance>
+  </ALL_INSTANCES>
+  <ROWS>
+    <row>
+      <code>Flanke &lt;A&amp;B&gt;</code>
+      <R>65535</R>
+      <G>0</G>
+      <B>0</B>
+    </row>
+    <row>
+      <code>Torschuss</code>
+      <R>15677</R>
+      <G>35723</G>
+      <B>65021</B>
+    </row>
+    <row>
+      <code>Pressing</code>
+      <R>8738</R>
+      <G>50629</G>
+      <B>24158</B>
+    </row>
+  </ROWS>
+</file>

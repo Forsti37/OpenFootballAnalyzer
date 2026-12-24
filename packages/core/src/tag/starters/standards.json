@@ -1,0 +1,184 @@
+{
+  "id": "starter-standards",
+  "version": 1,
+  "name": { "de": "Standards", "en": "Set pieces" },
+  "labelGroups": [
+    {
+      "id": "lg-side",
+      "name": { "de": "Seite", "en": "Side" },
+      "exclusive": true,
+      "labels": [
+        { "id": "left", "name": { "de": "Links", "en": "Left" }, "hotkey": "I" },
+        { "id": "right", "name": { "de": "Rechts", "en": "Right" }, "hotkey": "O" }
+      ]
+    },
+    {
+      "id": "lg-delivery",
+      "name": { "de": "Here", "en": "Delivery" },
+      "exclusive": true,
+      "labels": [
+        { "id": "near", "name": { "de": "Nah", "en": "Near post" }, "hotkey": null },
+        { "id": "far", "name": { "de": "Fern", "en": "Far post" }, "hotkey": null },
+        { "id": "short", "name": { "de": "Kurz", "en": "Short" }, "hotkey": null },
+        { "id": "edge", "name": { "de": "Strafraumkante", "en": "Edge" }, "hotkey": null }
+      ]
+    },
+    {
+      "id": "lg-result",
+      "name": { "de": "Ergebnis", "en": "Result" },
+      "exclusive": true,
+      "labels": [
+        { "id": "won", "name": { "de": "Gewonnen", "en": "Won" }, "hotkey": null },
+        { "id": "lost", "name": { "de": "Verloren", "en": "Lost" }, "hotkey": null },
+        { "id": "cleared", "name": { "de": "Geklärt", "en": "Cleared" }, "hotkey": null },
+        { "id": "shot", "name": { "de": "Abschluss", "en": "Shot" }, "hotkey": null }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "corner-att",
+      "name": { "de": "Ecke offensiv", "en": "Corner attack" },
+      "color": "#3D8BFD",
+      "hotkey": "Q",
+      "mode": "fixed",
+      "leadMs": 5000,
+      "lagMs": 8000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "corner-def",
+      "name": { "de": "Ecke defensiv", "en": "Corner defend" },
+      "color": "#F59E0B",
+      "hotkey": "W",
+      "mode": "fixed",
+      "leadMs": 5000,
+      "lagMs": 8000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "fk-att",
+      "name": { "de": "Freistoß offensiv", "en": "Free-kick attack" },
+      "color": "#A855F7",
+      "hotkey": "E",
+      "mode": "fixed",
+      "leadMs": 5000,
+      "lagMs": 8000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "fk-def",
+      "name": { "de": "Freistoß defensiv", "en": "Free-kick defend" },
+      "color": "#EC4899",
+      "hotkey": "R",
+      "mode": "fixed",
+      "leadMs": 5000,
+      "lagMs": 8000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "penalty",
+      "name": { "de": "Elfmeter", "en": "Penalty" },
+      "color": "#EF4444",
+      "hotkey": "T",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 6000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "throw-att",
+      "name": { "de": "Einwurf offensiv", "en": "Throw-in attack" },
+      "color": "#14B8A6",
+      "hotkey": "A",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "throw-def",
+      "name": { "de": "Einwurf defensiv", "en": "Throw-in defend" },
+      "color": "#84CC16",
+      "hotkey": "D",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "goal-kick",
+      "name": { "de": "Abstoß", "en": "Goal kick" },
+      "color": "#38BDF8",
+      "hotkey": "F",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": false
+    },
+    {
+      "id": "routine-ok",
+      "name": { "de": "Variante gelungen", "en": "Routine success" },
+      "color": "#22C55E",
+      "hotkey": "G",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 6000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": false
+    },
+    {
+      "id": "routine-fail",
+      "name": { "de": "Variante gescheitert", "en": "Routine failed" },
+      "color": "#FB7185",
+      "hotkey": "H",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 6000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": true
+    },
+    {
+      "id": "second-ball",
+      "name": { "de": "Zweiter Ball", "en": "Second ball" },
+      "color": "#EAB308",
+      "hotkey": "B",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "note",
+      "name": { "de": "Notiz", "en": "Note" },
+      "color": "#8B949E",
+      "hotkey": "N",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 2000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": false
+    }
+  ]
+}

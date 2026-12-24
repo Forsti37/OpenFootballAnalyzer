@@ -1,0 +1,207 @@
+{
+  "id": "starter-spielanalyse",
+  "version": 1,
+  "name": { "de": "Spielanalyse", "en": "Match analysis" },
+  "labelGroups": [
+    {
+      "id": "lg-team",
+      "name": { "de": "Team", "en": "Team" },
+      "exclusive": true,
+      "labels": [
+        { "id": "own", "name": { "de": "Eigen", "en": "Own" }, "hotkey": "1" },
+        { "id": "opp", "name": { "de": "Gegner", "en": "Opponent" }, "hotkey": "2" }
+      ]
+    },
+    {
+      "id": "lg-third",
+      "name": { "de": "Drittel", "en": "Third" },
+      "exclusive": true,
+      "labels": [
+        { "id": "def", "name": { "de": "Defensiv", "en": "Defensive" }, "hotkey": null },
+        { "id": "mid", "name": { "de": "Mitte", "en": "Middle" }, "hotkey": null },
+        { "id": "att", "name": { "de": "Offensiv", "en": "Attacking" }, "hotkey": null }
+      ]
+    },
+    {
+      "id": "lg-shot",
+      "name": { "de": "Abschluss", "en": "Shot outcome" },
+      "exclusive": true,
+      "labels": [
+        { "id": "on-target", "name": { "de": "Aufs Tor", "en": "On target" }, "hotkey": null },
+        { "id": "off-target", "name": { "de": "Daneben", "en": "Off target" }, "hotkey": null },
+        { "id": "blocked", "name": { "de": "Geblockt", "en": "Blocked" }, "hotkey": null },
+        { "id": "goal", "name": { "de": "Tor", "en": "Goal" }, "hotkey": null }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "regain",
+      "name": { "de": "Ballgewinn", "en": "Regain" },
+      "color": "#3D8BFD",
+      "hotkey": "Q",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "turnover",
+      "name": { "de": "Ballverlust", "en": "Turnover" },
+      "color": "#F59E0B",
+      "hotkey": "W",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "shot",
+      "name": { "de": "Torschuss", "en": "Shot" },
+      "color": "#A855F7",
+      "hotkey": "E",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 5000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "chance",
+      "name": { "de": "Torchance", "en": "Chance" },
+      "color": "#EC4899",
+      "hotkey": "R",
+      "mode": "fixed",
+      "leadMs": 4000,
+      "lagMs": 5000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "cross",
+      "name": { "de": "Flanke", "en": "Cross" },
+      "color": "#14B8A6",
+      "hotkey": "T",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "duel",
+      "name": { "de": "Zweikampf", "en": "Duel" },
+      "color": "#84CC16",
+      "hotkey": "A",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 3000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "pressing",
+      "name": { "de": "Pressing", "en": "Pressing" },
+      "color": "#EF4444",
+      "hotkey": "D",
+      "mode": "startstop",
+      "leadMs": 0,
+      "lagMs": 0,
+      "defaultLabels": ["own"],
+      "askPlayer": false,
+      "askRating": false
+    },
+    {
+      "id": "buildup",
+      "name": { "de": "Aufbau", "en": "Build-up" },
+      "color": "#38BDF8",
+      "hotkey": "F",
+      "mode": "startstop",
+      "leadMs": 0,
+      "lagMs": 0,
+      "defaultLabels": ["own"],
+      "askPlayer": false,
+      "askRating": false
+    },
+    {
+      "id": "counter",
+      "name": { "de": "Konter", "en": "Counter" },
+      "color": "#F97316",
+      "hotkey": "G",
+      "mode": "startstop",
+      "leadMs": 0,
+      "lagMs": 0,
+      "defaultLabels": ["own"],
+      "askPlayer": false,
+      "askRating": true
+    },
+    {
+      "id": "transition",
+      "name": { "de": "Umschalt", "en": "Transition" },
+      "color": "#EAB308",
+      "hotkey": "H",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 5000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": true
+    },
+    {
+      "id": "one-v-one",
+      "name": { "de": "1-gegen-1", "en": "1v1" },
+      "color": "#22D3EE",
+      "hotkey": "B",
+      "mode": "fixed",
+      "leadMs": 3000,
+      "lagMs": 4000,
+      "defaultLabels": [],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "misplace",
+      "name": { "de": "Fehlpass", "en": "Misplaced pass" },
+      "color": "#FB7185",
+      "hotkey": "V",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 4000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": true
+    },
+    {
+      "id": "note",
+      "name": { "de": "Notiz", "en": "Note" },
+      "color": "#8B949E",
+      "hotkey": "N",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 2000,
+      "defaultLabels": [],
+      "askPlayer": false,
+      "askRating": false
+    },
+    {
+      "id": "positive",
+      "name": { "de": "Positiv", "en": "Positive" },
+      "color": "#22C55E",
+      "hotkey": "P",
+      "mode": "fixed",
+      "leadMs": 2000,
+      "lagMs": 4000,
+      "defaultLabels": ["own"],
+      "askPlayer": true,
+      "askRating": false
+    }
+  ]
+}

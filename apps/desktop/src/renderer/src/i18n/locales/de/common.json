@@ -1,0 +1,981 @@
+{
+  "app": {
+    "name": "OpenFootballAnalyzer"
+  },
+  "actions": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "export": "Exportieren",
+    "openSettings": "Einstellungen",
+    "openHelp": "Hilfe (öffnet den Browser)"
+  },
+  "start": {
+    "title": "Spielprojekt",
+    "newProject": "Neues Projekt",
+    "nameLabel": "Name",
+    "namePlaceholder": "z. B. U14 vs Rapid II",
+    "create": "Anlegen",
+    "location": "Ordner:",
+    "change": "Ändern…",
+    "open": "Projekt öffnen…",
+    "recent": "Zuletzt geöffnet",
+    "recentEmpty": "Noch keine Projekte.",
+    "missing": "Nicht verfügbar",
+    "forget": "{{name}} aus der Liste entfernen"
+  },
+  "project": {
+    "undoFailed": "Rückgängig fehlgeschlagen – Projekt evtl. schreibgeschützt.",
+    "redoFailed": "Wiederholen fehlgeschlagen – Projekt evtl. schreibgeschützt.",
+    "close": "Projekt schließen",
+    "readOnly": "Schreibgeschützt – ein anderes Fenster hält die Sperre.",
+    "readOnlyBy": "Schreibgeschützt – geöffnet von {{user}} auf {{host}}.",
+    "takeOver": "Übernehmen",
+    "errors": {
+      "invalid_name": "Ungültiger Name – bitte Buchstaben, Zahlen oder Leerzeichen verwenden.",
+      "exists": "Ein Projekt mit diesem Namen existiert bereits in diesem Ordner.",
+      "not_found": "Projektordner nicht gefunden.",
+      "not_a_project": "Kein gültiger OFA-Projektordner.",
+      "failed": "Projekt konnte nicht geöffnet werden."
+    }
+  },
+  "layout": {
+    "library": "Bibliothek",
+    "tagPanel": "Tag-Panel",
+    "inspector": "Inspektor",
+    "inspectorHint": "Tag wählen oder anlegen, um Spieler, Bewertung, Labels und Notiz zu bearbeiten.",
+    "video": "Video",
+    "videoEmpty": "Noch kein Video geladen.",
+    "transport": "Transport",
+    "transportHint": "Wiedergabe-Steuerung kommt mit dem Player.",
+    "timeline": "Timeline",
+    "miniTimeline": "Timeline",
+    "milestones": "Meilensteine",
+    "collapseLibrary": "Bibliothek einklappen",
+    "expandLibrary": "Bibliothek ausklappen",
+    "enterFocus": "Fokusmodus",
+    "exitFocus": "Fokusmodus beenden"
+  },
+  "library": {
+    "back": "Zurück",
+    "ownTeams": "Eigene Teams",
+    "opponents": "Gegner",
+    "emptyOwnTeams": "Noch keine eigenen Teams – z. B. Kampfmannschaft oder U14 anlegen.",
+    "emptyOpponents": "Noch keine Gegner.",
+    "emptySeasons": "Noch keine Saisons.",
+    "emptyMatches": "Keine Spiele in dieser Saison.",
+    "search": {
+      "placeholder": "Suche Gegner, Datum oder Bewerb"
+    },
+    "team": {
+      "addOwn": "Eigenes Team anlegen",
+      "addOpponent": "Gegner anlegen",
+      "edit": "Bearbeiten",
+      "name": "Name",
+      "shortName": "Kurzname (max. 4)",
+      "color": "Farbe",
+      "periodMinutes": "Halbzeit (Minuten)",
+      "periodMinutesHint": "Vorgabe für neue Spiele, {{min}} bis {{max}}. Im Spiel mit M änderbar."
+    },
+    "season": {
+      "add": "Anlegen",
+      "placeholder": "z. B. 2026/27"
+    },
+    "squad": {
+      "open": "Kader",
+      "title": "Kader · {{season}}",
+      "hint": "CSV: Nummer;Vorname;Nachname;Position",
+      "addPlayer": "Spieler hinzufügen",
+      "importCsv": "CSV importieren…",
+      "csvPreview": "{{count}} Zeilen bereit · {{errors}} Zeilenfehler",
+      "csvLineError": "Zeile {{line}}: {{message}}",
+      "number": "#",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "positions": "Positionen",
+      "remove": "Entfernen",
+      "empty": "Noch keine Spieler."
+    },
+    "match": {
+      "new": "Neues Spiel",
+      "newHint": "{{team}} · {{season}} — legt ein Projekt mit Kader-Snapshot an.",
+      "create": "Anlegen & öffnen",
+      "date": "Datum",
+      "opponent": "Gegner",
+      "noOpponents": "Zuerst einen Gegner in der Bibliothek anlegen.",
+      "venueSide": "Heim / Auswärts",
+      "home": "Heim",
+      "away": "Auswärts",
+      "competition": "Bewerb",
+      "venue": "Spielort"
+    },
+    "positions": {
+      "GK": "TW",
+      "CB": "IV",
+      "FB": "AV",
+      "DM": "DM",
+      "CM": "ZM",
+      "AM": "OM",
+      "W": "FL",
+      "ST": "ST"
+    },
+    "errors": {
+      "not_found": "Eintrag nicht gefunden.",
+      "invalid": "Ungültige Daten – bitte Felder prüfen.",
+      "not_own_team": "Saisons und Kader gibt es nur für eigene Teams.",
+      "not_opponent": "Bitte einen Gegner wählen.",
+      "has_dependencies": "Noch verknüpft – zuerst Saisons, Spieler oder Spiele entfernen.",
+      "failed": "Speichern fehlgeschlagen – bitte erneut versuchen."
+    }
+  },
+  "rating": {
+    "good": "gut",
+    "neutral": "neutral",
+    "bad": "schlecht"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "languageHint": "Gilt sofort für die ganze App.",
+    "languageSystem": "Systemsprache ({{language}})",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "saveFailed": "Einstellung nicht gespeichert – bitte erneut versuchen.",
+    "projectsFolder": "Projekte-Ordner",
+    "projectsFolderHint": "Neue Projekte werden hier angelegt.",
+    "changeProjectsFolder": "Ändern…",
+    "quickAssign": "Schnellzuweisung",
+    "quickAssignHint": "Zeit nach Tag-Erstellung für Spieler, Bewertung und Labels (ms). Video pausiert nicht.",
+    "tabs": {
+      "general": "Allgemein",
+      "keymap": "Tastatur"
+    },
+    "keymap": {
+      "resetAll": "Alles zurücksetzen",
+      "export": "Exportieren…",
+      "import": "Importieren…",
+      "rebind": "Belegen",
+      "reset": "Reset",
+      "unbound": "Keine",
+      "removeBinding": "Belegung entfernen",
+      "captureHint": "Taste, Maustaste 4/5 oder Mausrad… (Esc bricht ab)",
+      "conflictPrompt": "{{binding}} wird von {{actions}} genutzt. Übernehmen?",
+      "takeOver": "Übernehmen",
+      "conflictsSummary_one": "{{count}} Tastenkonflikt",
+      "conflictsSummary_other": "{{count}} Tastenkonflikte",
+      "saveFailed": "Tastenbelegung nicht gespeichert – bitte erneut versuchen.",
+      "exportFailed": "Export fehlgeschlagen – bitte erneut versuchen.",
+      "importFailed": "Import fehlgeschlagen – bitte erneut versuchen.",
+      "importErrors": {
+        "invalid-json": "Datei ist kein gültiges JSON.",
+        "wrong-format": "Datei ist keine OFA-Tastenbelegung.",
+        "unsupported-version": "Version der Tastenbelegung wird nicht unterstützt."
+      },
+      "columns": {
+        "action": "Aktion",
+        "bindings": "Tasten",
+        "edit": "Bearbeiten"
+      }
+    },
+    "drive": {
+      "title": "Google Drive",
+      "status": {
+        "loading": "Status wird geladen …",
+        "notConfigured": "Nicht eingerichtet – eigene Client-ID eintragen",
+        "notConnected": "Nicht verbunden – beim ersten Drive-Import anmelden",
+        "connected": "Verbunden als {{account}}"
+      },
+      "sessionOnly": "Anmeldung gilt nur bis zum Schließen der App.",
+      "signOut": "Abmelden",
+      "clientId": "Eigene Client-ID",
+      "clientSecret": "Client-Secret",
+      "clientIdInvalid": "Ungültiges Format – erwartet: …apps.googleusercontent.com",
+      "clientSave": "Speichern",
+      "clientReset": "Zurücksetzen",
+      "customActive": "Eigene Client-ID aktiv",
+      "hint": "Ohne mitgelieferte ID: eigenen OAuth-Client (Desktop-App) anlegen, siehe Hilfe → Google Drive. Speichern meldet dich ab.",
+      "failed": "Google-Drive-Einstellung nicht gespeichert – bitte erneut versuchen."
+    },
+    "webstream": {
+      "title": "Stream-Webseiten",
+      "clear": "Web-Anmeldungen löschen",
+      "hint": "Löscht gespeicherte Anmeldungen der Stream-Webseiten auf diesem PC.",
+      "confirmTitle": "Web-Anmeldungen löschen?",
+      "confirmBody": "Du musst dich auf den Stream-Webseiten danach neu anmelden. Laufende Aufnahmen bleiben unberührt.",
+      "confirm": "Anmeldungen löschen",
+      "done": "Anmeldungen gelöscht.",
+      "failed": "Anmeldungen konnten nicht gelöscht werden – bitte erneut versuchen."
+    },
+    "diagnostics": {
+      "title": "Fehlersuche",
+      "crashReports": "Absturzberichte merken",
+      "export": "Diagnose exportieren …",
+      "saved": "Gespeichert.",
+      "failed": "Datei konnte nicht gespeichert werden. Anderen Ordner wählen.",
+      "settingFailed": "Einstellung konnte nicht gespeichert werden.",
+      "hint": "OFA verschickt nichts von selbst. Nach einem Absturz kannst du den Bericht ansehen und entscheiden, ob du ihn meldest. Pfade, Benutzername und Zugangsdaten werden entfernt."
+    },
+    "updates": {
+      "title": "Updates",
+      "version": "Installierte Version:",
+      "automatic": "Automatisch laden und beim Beenden installieren",
+      "check": "Jetzt suchen",
+      "notes": "Neu in Version {{version}}",
+      "hint": "OFA fragt einmal am Tag bei GitHub nach. Während einer Aufnahme wird weder gesucht noch geladen.",
+      "phase": {
+        "unsupported": "Nur in der installierten App.",
+        "checking": "Suche läuft …",
+        "upToDate": "OFA ist aktuell.",
+        "downloading": "Version {{version}} wird geladen …",
+        "ready": "Version {{version}} wird beim Beenden installiert."
+      },
+      "error": {
+        "offline": "GitHub ist nicht erreichbar. Internetverbindung prüfen.",
+        "recording": "Es läuft eine Aufnahme. Danach noch einmal suchen.",
+        "damaged": "Die geladene Datei war beschädigt und wurde gelöscht. Später noch einmal suchen.",
+        "install": "Die Installation ist dreimal fehlgeschlagen. Die neue Version bitte von GitHub laden und selbst installieren.",
+        "failed": "Das Update konnte nicht geladen werden. Später noch einmal suchen."
+      }
+    }
+  },
+  "keymap": {
+    "scopes": {
+      "global": "Global",
+      "player": "Player",
+      "align": "Winkel abgleichen",
+      "tagging": "Tagging",
+      "presentation": "Präsentation"
+    },
+    "binding": {
+      "Ctrl": "Strg",
+      "Alt": "Alt",
+      "Shift": "Umschalt",
+      "Meta": "Meta",
+      "Space": "Leertaste",
+      "Enter": "Eingabe",
+      "Escape": "Esc",
+      "Backspace": "Rücktaste",
+      "Delete": "Entf",
+      "PageUp": "Bild auf",
+      "PageDown": "Bild ab",
+      "End": "Ende",
+      "Home": "Pos1",
+      "Wheel": "Mausrad",
+      "Mouse4": "Maus 4",
+      "Mouse5": "Maus 5"
+    },
+    "actions": {
+      "view": {
+        "focusMode": "Fokusmodus",
+        "presentationMode": "Präsentationsmodus"
+      },
+      "edit": {
+        "undo": "Rückgängig",
+        "redo": "Wiederholen"
+      },
+      "player": {
+        "playPause": "Play / Pause",
+        "shuttleBack": "Shuttle zurück",
+        "shuttleForward": "Shuttle vor",
+        "seekBack5": "−5 s",
+        "seekForward5": "+5 s",
+        "seekBack10": "−10 s",
+        "seekForward10": "+10 s",
+        "seekBack30": "−30 s",
+        "frameBack": "Frame zurück",
+        "frameForward": "Frame vor",
+        "backToLive": "Zurück zu LIVE",
+        "speed025": "Tempo 0,25×",
+        "speed05": "Tempo 0,5×",
+        "speed1": "Tempo 1×",
+        "speed2": "Tempo 2×",
+        "angle1": "Winkel 1",
+        "angle2": "Winkel 2",
+        "angle3": "Winkel 3",
+        "angle4": "Winkel 4",
+        "previousMilestone": "Voriger Meilenstein",
+        "nextMilestone": "Nächster Meilenstein",
+        "togglePip": "Bild im Bild",
+        "toggleClockOverlay": "Spieluhr ein/aus",
+        "toggleScoreOverlay": "Spielstand ein/aus",
+        "scrub": "Scrub (Mausrad)",
+        "zoomTimeline": "Timeline zoomen",
+        "timelineZoomIn": "Timeline hineinzoomen",
+        "timelineZoomOut": "Timeline herauszoomen",
+        "timelineFit": "Ganzes Spiel in der Timeline"
+      },
+      "align": {
+        "sameMoment": "Gleicher Moment",
+        "frameBack": "Winkel 1 Bild zurück",
+        "frameForward": "Winkel 1 Bild vor",
+        "back100": "Winkel 100 ms zurück",
+        "forward100": "Winkel 100 ms vor"
+      },
+      "tagging": {
+        "rateGood": "Bewertung gut",
+        "rateNeutral": "Bewertung neutral",
+        "rateBad": "Bewertung schlecht",
+        "closeOpenTag": "Offenen Tag schließen",
+        "deleteLastTag": "Letzten Tag löschen",
+        "linkPrevious": "Mit vorherigem Tag verknüpfen",
+        "milestoneMenu": "Meilenstein-Menü"
+      }
+    }
+  },
+  "player": {
+    "codecWarning": "Unübliche Codecs ({{video}} / {{audio}}). H.264/AAC ist für zuverlässiges Suchen empfohlen.",
+    "noAudio": "kein Ton",
+    "shuttle": "Shuttle {{direction}} {{rate}}",
+    "transport": {
+      "seekBack30": "−30",
+      "seekBack10": "−10",
+      "seekBack5": "−5",
+      "seekForward5": "+5",
+      "frameBack": "‹",
+      "frameForward": "›"
+    },
+    "import": {
+      "open": "Video importieren…",
+      "title": "Lokales Video importieren",
+      "description": "MP4 (H.264/AAC) funktioniert am besten. Die Datei kann ins Projekt kopiert werden.",
+      "copyIntoProject": "Ins Projekt kopieren",
+      "chooseFile": "Datei wählen…",
+      "dropHint": "Video hier ablegen oder Datei wählen.",
+      "progress": "Kopierfortschritt",
+      "errors": {
+        "no_project": "Zuerst ein Projekt öffnen.",
+        "read_only": "Projekt ist schreibgeschützt.",
+        "not_found": "Datei nicht gefunden.",
+        "not_a_file": "Keine Datei.",
+        "probe_failed": "Video konnte nicht gelesen werden (ffprobe).",
+        "copy_failed": "Datei konnte nicht kopiert werden.",
+        "failed": "Import fehlgeschlagen."
+      },
+      "drive": {
+        "open": "Aus Google Drive",
+        "pending": "Auswahl im Browser … – wähle die Videos in Google Drive aus.",
+        "errors": {
+          "not_configured": "Google Drive ist nicht eingerichtet – Client-ID in den Einstellungen eintragen, siehe Anleitung.",
+          "not_connected": "Nicht mit Google verbunden – bitte erneut anmelden.",
+          "auth_failed": "Anmeldung bei Google fehlgeschlagen – bitte erneut versuchen.",
+          "offline": "Keine Verbindung zu Google – Internetverbindung prüfen und erneut versuchen.",
+          "not_found": "Video in Google Drive nicht gefunden oder ohne Zugriff.",
+          "cancelled": "Auswahl abgebrochen.",
+          "timeout": "Auswahl hat zu lange gedauert – bitte erneut starten.",
+          "failed": "Import aus Google Drive fehlgeschlagen – bitte erneut versuchen.",
+          "no_project": "Zuerst ein Projekt öffnen.",
+          "read_only": "Projekt ist schreibgeschützt.",
+          "not_video": "Keine Videodatei.",
+          "probe_failed": "Video konnte nicht gelesen werden."
+        }
+      },
+      "youtube": {
+        "label": "YouTube-Link",
+        "placeholder": "Öffentlichen oder nicht gelisteten YouTube-Link einfügen",
+        "add": "Hinzufügen",
+        "invalid": "Kein gültiger YouTube-Link.",
+        "errors": {
+          "no_project": "Zuerst ein Projekt öffnen.",
+          "read_only": "Projekt ist schreibgeschützt.",
+          "invalid": "Kein gültiger YouTube-Link."
+        }
+      }
+    },
+    "angle": {
+      "group": "Kamerawinkel",
+      "more": "Weitere…",
+      "notAligned": "nicht abgeglichen",
+      "noPicture": "{{angle}} hat hier kein Bild.",
+      "badge": "Kamerawinkel: {{angle}}",
+      "rename": "Winkel umbenennen",
+      "renameTitle": "Winkel umbenennen",
+      "name": "Name",
+      "suggestions": {
+        "ball": "Ball",
+        "wide": "Totale",
+        "behindGoal": "Hinter Tor"
+      },
+      "makePrimary": "Als Hauptvideo verwenden",
+      "makePrimaryHint": "Das Hauptvideo legt Zeit 0 fest. Wechseln geht nur, solange es keine Tags und Meilensteine gibt.",
+      "errors": {
+        "no_project": "Kein Projekt offen. Öffne ein Projekt und versuch es nochmal.",
+        "read_only": "Projekt ist schreibgeschützt. Übernimm es zuerst zum Bearbeiten.",
+        "not_found": "Diesen Winkel gibt es nicht mehr. Schließ den Dialog und wähl einen anderen.",
+        "is_primary": "Das ist schon das Hauptvideo. Wähl dafür einen anderen Winkel.",
+        "has_tags": "Es gibt schon Tags oder Meilensteine, die würden sich verschieben. Lösch sie zuerst oder behalte das Hauptvideo.",
+        "failed": "Speichern fehlgeschlagen. Versuch es nochmal."
+      }
+    },
+    "source": {
+      "driveStream": "Drive · Stream",
+      "driveLocal": "Drive · lokal",
+      "youtubeStream": "YouTube",
+      "youtubeLocal": "YouTube · lokal",
+      "download": "Herunterladen",
+      "downloadLocal": "Lokale Kopie herunterladen",
+      "downloading": "Download-Fortschritt",
+      "rightsTitle": "Lokale Kopie herunterladen",
+      "rightsBody": "Nur Videos herunterladen, an denen du die Rechte hast.",
+      "rightsConfirm": "Herunterladen",
+      "rightsSkip": "Nicht mehr fragen für dieses Projekt",
+      "downloadErrors": {
+        "no_project": "Zuerst ein Projekt öffnen.",
+        "read_only": "Projekt ist schreibgeschützt.",
+        "not_found": "Quelle nicht gefunden.",
+        "not_drive": "Quelle stammt nicht aus Google Drive.",
+        "not_remote": "Diese Quelle kann nicht heruntergeladen werden.",
+        "already_local": "Video liegt schon lokal im Projekt.",
+        "busy": "Download läuft bereits.",
+        "unavailable": "Video nicht verfügbar oder Einbetten nicht erlaubt.",
+        "private": "Video ist privat – nur öffentliche und nicht gelistete Videos funktionieren.",
+        "offline": "YouTube nicht erreichbar – Internetverbindung prüfen.",
+        "failed": "Download fehlgeschlagen – Internetverbindung prüfen und erneut versuchen."
+      }
+    },
+    "videoError": {
+      "drive": "Drive nicht erreichbar – Internetverbindung prüfen oder das Video herunterladen.",
+      "youtube": "YouTube nicht erreichbar – Internet prüfen oder lokale Kopie herunterladen.",
+      "youtubeEmbed": "Video privat/entfernt oder Einbetten nicht erlaubt.",
+      "local": "Video konnte nicht abgespielt werden – Datei prüfen oder erneut importieren.",
+      "retry": "Erneut versuchen",
+      "live": "Live-Aufnahme konnte nicht abgespielt werden – Aufnahme läuft weiter, erneut versuchen."
+    },
+    "youtubeFrameHint": "Einzelbild ist bei YouTube-Quellen nicht verfügbar.",
+    "align": {
+      "open": "Abgleichen",
+      "title": "{{angle}} abgleichen",
+      "stepFind": "Stell beide Videos auf denselben Moment, z. B. den Anpfiff. Dann „Gleicher Moment“.",
+      "stepCheck": "Beide laufen jetzt zusammen. Spiel ab und schieb den Winkel nach, bis beide genau passen.",
+      "main": "Hauptvideo",
+      "angle": "Neuer Winkel",
+      "select": "{{angle}} steuern und hören",
+      "position": "Position in {{angle}}",
+      "sameMoment": "Gleicher Moment",
+      "unlink": "Neu einstellen",
+      "frames": "{{frames}} Bild",
+      "nudge": "Winkel verschieben",
+      "offset": "Versatz",
+      "noPicture": "Hier kein Bild",
+      "playPause": "Abspielen/Pause",
+      "save": "Speichern",
+      "videoError": "{{angle}} lässt sich nicht abspielen. Schließ die Ansicht und prüf die Datei.",
+      "afterRecording": "Abgleichen geht nach der Aufnahme",
+      "downloadFirst": "Zum Abgleichen zuerst YouTube-Video herunterladen"
+    },
+    "pip": {
+      "toggle": "Bild im Bild",
+      "swap": "{{angle}} groß zeigen",
+      "afterRecording": "Bild im Bild geht nach der Aufnahme",
+      "downloadFirst": "Für Bild im Bild zuerst YouTube-Video herunterladen",
+      "failed": "{{angle}} lässt sich nicht laden. Groß zeigen, um es erneut zu versuchen."
+    }
+  },
+  "tag": {
+    "template": "Template",
+    "categories": "Kategorien",
+    "noTemplates": "Keine Templates",
+    "emptyActive": "Template wählen, um Tag-Buttons anzuzeigen.",
+    "editTemplate": "Template bearbeiten",
+    "import": "JSON importieren",
+    "open": "offen",
+    "toastUndo": "Strg+Z rückgängig",
+    "assign": {
+      "digits": "# tippen…",
+      "esc": "schließen"
+    },
+    "inspector": {
+      "rating": "Bewertung",
+      "players": "Spieler",
+      "labels": "Labels",
+      "note": "Notiz"
+    },
+    "editor": {
+      "title": "Tag-Template",
+      "description": "Kategorien, Hotkeys, Modi und Labels für das Tag-Panel.",
+      "loading": "Laden…",
+      "nameDe": "Name (DE)",
+      "nameEn": "Name (EN)",
+      "builtinHint": "Starter-Template — Speichern aktualisiert die lokale Kopie; mit Duplizieren eine eigene Variante anlegen.",
+      "hotkeyOverlap": "Hotkey-Konflikt: {{list}} — im Schnellzuweisen-Fenster gewinnt das Label.",
+      "addCategory": "Kategorie hinzufügen",
+      "removeCategory": "Kategorie entfernen",
+      "pickCategory": "Kategorie zum Bearbeiten wählen.",
+      "hotkey": "Hotkey",
+      "color": "Farbe",
+      "mode": "Modus",
+      "modeFixed": "Fixed (Lead / Lag)",
+      "modeStartStop": "Start / Stop",
+      "leadMs": "Lead (ms)",
+      "lagMs": "Lag (ms)",
+      "askPlayer": "Spieler abfragen",
+      "askRating": "Bewertung abfragen",
+      "labelGroups": "Label-Gruppen",
+      "noLabelGroups": "Keine Label-Gruppen in diesem Template.",
+      "duplicate": "Als neu duplizieren",
+      "importPlaceholder": "TagTemplate-JSON hier einfügen…",
+      "applyImport": "In Editor übernehmen"
+    },
+    "errors": {
+      "invalid": "Ungültiges Template.",
+      "not_found": "Template nicht gefunden.",
+      "builtin_delete": "Starter-Templates können nicht gelöscht werden.",
+      "no_project": "Zuerst ein Projekt öffnen.",
+      "read_only": "Projekt ist schreibgeschützt.",
+      "failed": "Template-Aktion fehlgeschlagen."
+    },
+    "links": {
+      "title": "Verknüpfungen",
+      "none": "Keine Verknüpfungen – Strg+L verknüpft mit dem vorherigen Tag.",
+      "leads_to": "führt zu",
+      "part_of": "gehört zu",
+      "leadsFrom": "kommt von",
+      "contains": "enthält",
+      "remove": "Verknüpfung entfernen",
+      "add": "Verknüpfen mit…",
+      "kind": "Art",
+      "addButton": "Verknüpfen",
+      "alreadyLinked": "{{from}} → {{to}} ist schon verknüpft",
+      "noPrevious": "Kein vorheriger Tag zum Verknüpfen"
+    }
+  },
+  "timeline": {
+    "ruler": "Zeitleiste – klicken oder ziehen zum Springen",
+    "other": "Sonstige",
+    "noVideo": "Video laden, um die Timeline zu nutzen.",
+    "noMilestones": "Noch keine Meilensteine – M drücken",
+    "trimStart": "Anfang von {{name}} verschieben",
+    "trimEnd": "Ende von {{name}} verschieben",
+    "tag": "{{name}} bei {{time}}",
+    "zoomIn": "Hineinzoomen",
+    "zoomOut": "Herauszoomen",
+    "fit": "Ganzes Spiel"
+  },
+  "sidePanel": {
+    "tabs": "Seitenleiste",
+    "library": "Bibliothek",
+    "tags": "Tags",
+    "stats": "Statistik"
+  },
+  "tagList": {
+    "title": "Tag-Liste",
+    "empty": "Noch keine Tags – mit den Hotkeys im Tag-Panel taggen.",
+    "noMatch": "Kein Tag passt zum Filter.",
+    "count": "{{shown}} von {{total}}",
+    "sort": "Sortieren",
+    "sortTime": "Zeit",
+    "sortCategory": "Kategorie",
+    "sortRating": "Bewertung",
+    "columns": "Spalten",
+    "colPlayers": "Spieler",
+    "colLabels": "Labels",
+    "colNote": "Notiz",
+    "editNote": "Notiz bearbeiten (Klick, Enter oder F2)",
+    "notePlaceholder": "Notiz…",
+    "row": "{{category}} bei {{time}}",
+    "colRating": "Bewertung",
+    "videoTime": "Videozeit {{time}}"
+  },
+  "filter": {
+    "search": "Suchen (Notiz, Kategorie, Spieler, Label)",
+    "toggle": "Filter",
+    "clear": "Filter zurücksetzen",
+    "categories": "Kategorien",
+    "ratings": "Bewertung",
+    "unrated": "ohne",
+    "players": "Spieler",
+    "labels": "Labels",
+    "from": "Von (mm:ss)",
+    "to": "Bis (mm:ss)",
+    "invalidTime": "Zeit als mm:ss eingeben",
+    "saved": "Gespeicherte Filter",
+    "savedNone": "Gespeicherte Filter…",
+    "saveAs": "Speichern unter…",
+    "saveName": "Name des Filters",
+    "save": "Speichern",
+    "delete": "Gespeicherten Filter löschen",
+    "active": "{{count}} Filter aktiv",
+    "rangeInverted": "„Von“ liegt nach „Bis“ – kein Tag kann passen.",
+    "overwrite": "Überschreiben",
+    "overwriteHint": "„{{name}}“ gibt es schon – Speichern überschreibt diesen Filter.",
+    "zones": "Spielfeldzonen",
+    "links": "Verknüpfung",
+    "linkedAll": "alle",
+    "linkedOnly": "nur verknüpfte",
+    "unlinkedOnly": "nur unverknüpfte",
+    "leadsTo": "führt zu Kategorie",
+    "selection": "Auswahl aus Statistik ({{count}})",
+    "selectionRemove": "Auswahl aus Statistik entfernen ({{count}} Tags)",
+    "periods": "Spielabschnitt"
+  },
+  "pitch": {
+    "title": "Position",
+    "none": "keine Position",
+    "clear": "Position entfernen",
+    "roleDescription": "Spielfeld",
+    "keyboardHint": "Pfeiltasten verschieben, Entf löscht.",
+    "thirds": {
+      "defensive": "Abwehrdrittel",
+      "middle": "Mitteldrittel",
+      "attacking": "Angriffsdrittel"
+    },
+    "channels": {
+      "leftWing": "linker Flügel",
+      "leftHalf": "linker Halbraum",
+      "centre": "Zentrum",
+      "rightHalf": "rechter Halbraum",
+      "rightWing": "rechter Flügel"
+    }
+  },
+  "stats": {
+    "title": "Statistik-Matrix",
+    "rows": "Zeilen",
+    "columns": "Spalten",
+    "rowsPlayers": "Spieler",
+    "rowsCategories": "Kategorien",
+    "colsCategories": "Kategorien",
+    "colsLabels": "Labels",
+    "colsRating": "Bewertung",
+    "axisPlayers": "Spieler",
+    "axisCategories": "Kategorie",
+    "axisLabels": "Label",
+    "axisRating": "Bewertung",
+    "nonePlayer": "ohne Spieler",
+    "noneCategory": "ohne Kategorie",
+    "noneLabel": "ohne Label",
+    "noneRating": "ohne Bewertung",
+    "total": "Summe",
+    "count": "{{count}} Tags",
+    "countFiltered": "{{count}} Tags (gefiltert)",
+    "empty": "Noch keine Tags – die Matrix füllt sich beim Taggen.",
+    "cell": "{{row}} × {{column}}: {{count}}",
+    "playCell": "{{label}} abspielen",
+    "playAll": "Alle Clips abspielen",
+    "stop": "Abspielen stoppen",
+    "exportCsv": "Als CSV exportieren",
+    "fileName": "statistik"
+  },
+  "interop": {
+    "menu": "Projektmenü",
+    "export": {
+      "ofa": "Als OFA-JSON exportieren",
+      "sportscode": "Als Sportscode-XML exportieren…",
+      "tagsCsv": "Tags als CSV exportieren…",
+      "done": "Exportiert: {{name}}",
+      "errors": {
+        "no_project": "Kein Projekt geöffnet – es gibt nichts zu exportieren.",
+        "no_template": "Das Projekt hat noch keine Tag-Vorlage – bitte zuerst eine Vorlage wählen.",
+        "write_failed": "Export fehlgeschlagen – Datei konnte nicht geschrieben werden. Anderen Ordner wählen?"
+      }
+    },
+    "import": {
+      "button": "Projekt aus OFA-JSON importieren",
+      "tags_one": "{{count}} Tag",
+      "tags_other": "{{count}} Tags",
+      "links_one": "{{count}} Verknüpfung",
+      "links_other": "{{count}} Verknüpfungen",
+      "template": "Vorlage hinzugefügt",
+      "warnings_one": "{{count}} Hinweis",
+      "warnings_other": "{{count}} Hinweise",
+      "errors": {
+        "read_failed": "Datei konnte nicht gelesen werden.",
+        "too_large": "Datei ist zu groß für den Import.",
+        "invalid_json": "Keine gültige OFA-JSON-Datei.",
+        "not_ofa": "Keine gültige OFA-JSON-Datei.",
+        "newer_version": "Datei stammt aus einer neueren OFA-Version – bitte OFA aktualisieren.",
+        "invalid": "Keine gültige OFA-JSON-Datei.",
+        "create_failed": "Projekt konnte nicht angelegt werden – bitte Speicherort prüfen."
+      },
+      "done": "Importiert: {{summary}}"
+    },
+    "importSportscode": {
+      "button": "Sportscode-XML importieren",
+      "tags_one": "{{count}} Tag",
+      "tags_other": "{{count}} Tags",
+      "categories_one": "{{count}} Kategorie",
+      "categories_other": "{{count}} Kategorien",
+      "errors": {
+        "read_failed": "Datei konnte nicht gelesen werden.",
+        "too_large": "Datei ist zu groß für den Import.",
+        "invalid_xml": "Keine gültige XML-Datei.",
+        "not_sportscode": "Keine Sportscode-XML-Datei.",
+        "invalid": "Die Sportscode-Datei konnte nicht importiert werden.",
+        "create_failed": "Projekt konnte nicht angelegt werden – bitte Speicherort prüfen."
+      }
+    },
+    "sportscode": {
+      "title": "Sportscode-XML exportieren",
+      "description": "Für Nacsport, Once und Hudl Sportscode. Zeiten ab Videostart.",
+      "scope": "Umfang",
+      "scopeAll_one": "Alle Tags ({{count}})",
+      "scopeAll_other": "Alle Tags ({{count}})",
+      "scopeFilter_one": "Aktueller Filter ({{count}} Tag)",
+      "scopeFilter_other": "Aktueller Filter ({{count}} Tags)",
+      "scopeFilterHint": "Kein Filter aktiv.",
+      "language": "Sprache der Namen",
+      "groups": "Label-Gruppen",
+      "group": {
+        "players": "Spieler",
+        "rating": "Bewertung",
+        "zone": "Zone",
+        "leadsTo": "„führt zu“",
+        "note": "Notiz"
+      },
+      "anonymise": "Nur Rückennummern (Namen entfernen)",
+      "anonymiseHint": "Für Dateien außerhalb des Vereins, z. B. bei Jugendspielern.",
+      "submit": "Exportieren",
+      "anonymiseNoteWarning": "Notizen werden unverändert exportiert – vor dem Teilen auf Namen prüfen oder „Notiz“ abwählen."
+    },
+    "tagsCsv": {
+      "title": "Tags als CSV exportieren",
+      "description": "Eine Zeile pro Tag. Zeiten ab Videostart.",
+      "scope": "Umfang",
+      "scopeAll_one": "Alle Tags ({{count}})",
+      "scopeAll_other": "Alle Tags ({{count}})",
+      "scopeFilter_one": "Aktueller Filter ({{count}} Tag)",
+      "scopeFilter_other": "Aktueller Filter ({{count}} Tags)",
+      "scopeFilterHint": "Kein Filter aktiv.",
+      "language": "Sprache der Namen",
+      "submit": "Exportieren"
+    },
+    "timeBase": {
+      "title": "Zeit 0:00",
+      "video": "Start des Videos",
+      "kickoff": "Anpfiff",
+      "hint": "Anpfiff passt, wenn das Video im anderen Programm mit dem Anpfiff beginnt. Früheres wird 0:00.",
+      "noKickoff": "„Anpfiff“ geht erst, wenn er gesetzt ist: M, dann Enter."
+    }
+  },
+  "live": {
+    "badge": "LIVE",
+    "rec": "Aufnahme",
+    "stop": "Aufnahme stoppen",
+    "stopFailed": "Stoppen fehlgeschlagen – bitte erneut versuchen.",
+    "stopConfirmTitle": "Aufnahme stoppen?",
+    "stopConfirmBody": "Die Aufnahme endet und wird als MP4 gespeichert. Tags bleiben erhalten.",
+    "finalizing": "Wird als MP4 gespeichert…",
+    "lowDisk": "Wenig Speicherplatz: noch {{gb}} GB frei – Aufnahme läuft weiter.",
+    "start": {
+      "label": "Live-Stream (Link)",
+      "placeholder": "HLS-Link (.m3u8) oder rtsp:// einfügen",
+      "button": "Aufnahme starten",
+      "hint": "Der Stream wird lokal im Projekt aufgenommen. Nur Streams, die du sehen darfst.",
+      "errors": {
+        "invalid": "Kein gültiger Stream-Link (https://…m3u8 oder rtsp://).",
+        "no_project": "Zuerst ein Projekt öffnen.",
+        "read_only": "Projekt ist schreibgeschützt.",
+        "disk_full": "Zu wenig Speicherplatz für eine Aufnahme.",
+        "unreachable": "Stream nicht erreichbar – Link und Internet prüfen.",
+        "no_ffmpeg": "ffmpeg wurde nicht gefunden – App neu installieren."
+      }
+    },
+    "deleteSegments": {
+      "action": "Segmente löschen",
+      "title": "Segmente löschen?",
+      "body": "Die MP4-Datei bleibt erhalten. Die Roh-Segmente der Aufnahme werden endgültig gelöscht und geben Speicherplatz frei.",
+      "confirm": "Endgültig löschen",
+      "freed": "{{mb}} MB freigegeben.",
+      "failed": "Segmente konnten nicht gelöscht werden."
+    },
+    "reconnecting": "Verbindung verloren – verbinde neu …",
+    "ended": {
+      "connectionLost": "10 Minuten keine Verbindung zum Stream. Die Aufnahme wird als MP4 gespeichert.",
+      "streamChanged": "Der Stream kam mit einem anderen Bildformat zurück. Der bisherige Teil ist gespeichert – für den Rest eine neue Aufnahme starten."
+    },
+    "recovery": {
+      "closed": "OFA wurde während einer Aufnahme geschlossen.",
+      "saved": "Gespeichert:",
+      "tags": "Alle Tags sind erhalten.",
+      "resume": "Weiter aufnehmen",
+      "save": "Nur speichern",
+      "noResumeWindow": "Eine Fensteraufnahme kann nicht fortgesetzt werden.",
+      "noResumeAddress": "Die Stream-Adresse ist auf diesem PC nicht mehr bekannt.",
+      "errors": {
+        "no_project": "Kein Projekt geöffnet.",
+        "read_only": "Projekt ist schreibgeschützt.",
+        "disk_full": "Zu wenig Speicherplatz – Platz schaffen und erneut versuchen.",
+        "no_ffmpeg": "ffmpeg wurde nicht gefunden – App neu installieren.",
+        "not_recoverable": "Hier gibt es nichts mehr wiederherzustellen.",
+        "busy": "Die Aufnahme-Dateien sind gerade nicht vollständig erreichbar. Kurz warten und erneut versuchen.",
+        "no_address": "Die Stream-Adresse ist nicht mehr bekannt – „Nur speichern“ wählen.",
+        "failed": "Wiederherstellen fehlgeschlagen – bitte erneut versuchen."
+      }
+    },
+    "gap": {
+      "label": "Lücke {{duration}}",
+      "open": "Lücke …",
+      "aria": "{{gap}} bei {{position}} – dorthin springen"
+    }
+  },
+  "webstream": {
+    "label": "Stream-Webseite",
+    "placeholder": "https://… Seite mit dem Spiel",
+    "button": "Seite öffnen",
+    "hint": "Melde dich im neuen Fenster an und starte das Spiel – erkannte Streams erscheinen hier.",
+    "openErrors": {
+      "invalid": "Kein gültiger Link (https://…).",
+      "no_project": "Zuerst ein Projekt öffnen.",
+      "read_only": "Projekt ist schreibgeschützt.",
+      "failed": "Seite konnte nicht geöffnet werden – bitte erneut versuchen."
+    },
+    "panel": {
+      "title": "Stream-Webseite: {{host}}",
+      "titleNoHost": "Stream-Webseite",
+      "close": "Fenster schließen",
+      "dismiss": "Ausblenden",
+      "empty": "Noch kein Stream erkannt – Spiel auf der Seite starten.",
+      "record": "Aufnahme starten",
+      "recording": "Aufnahme startet …",
+      "drm": "Kopiergeschützt (DRM) – nicht direkt aufnehmbar.",
+      "best": "beste Qualität",
+      "unnamed": "Stream {{n}}",
+      "selectHint": "Wähle die Streams, die aufgenommen werden sollen.",
+      "captureHint": "Kein aufnehmbarer Stream? Stattdessen das Fenster abfilmen – kopiergeschütztes Video kann dabei schwarz bleiben."
+    },
+    "recordErrors": {
+      "partial_one": "{{count}} Stream konnte nicht gestartet werden.",
+      "partial_other": "{{count}} Streams konnten nicht gestartet werden.",
+      "no_project": "Zuerst ein Projekt öffnen.",
+      "read_only": "Projekt ist schreibgeschützt.",
+      "not_found": "Stream nicht mehr verfügbar – Spiel auf der Seite neu starten.",
+      "drm": "Kopiergeschützter Stream – nicht aufnehmbar.",
+      "disk_full": "Zu wenig Speicherplatz für eine Aufnahme.",
+      "unreachable": "Stream nicht erreichbar – Seite und Internet prüfen, dann erneut versuchen.",
+      "no_ffmpeg": "ffmpeg wurde nicht gefunden – App neu installieren.",
+      "failed": "Aufnahme konnte nicht gestartet werden – bitte erneut versuchen."
+    }
+  },
+  "windowCapture": {
+    "title": "Fenster aufnehmen",
+    "open": "Fenster aufnehmen",
+    "importHint": "Wenn es keinen Stream-Link gibt: ein Fenster auf diesem PC abfilmen.",
+    "description": "Das gewählte Fenster wird lokal im Projekt aufgenommen. Nur Inhalte, die du sehen darfst.",
+    "windows": "Fenster",
+    "refresh": "Liste aktualisieren",
+    "loading": "Fenster werden gesucht …",
+    "empty": "Kein Fenster gefunden – Fenster mit dem Spiel öffnen und die Liste aktualisieren.",
+    "listFailed": "Fensterliste konnte nicht geladen werden – bitte aktualisieren.",
+    "noPreview": "Keine Vorschau",
+    "webstream": "Stream-Webseite",
+    "audio": "PC-Ton aufnehmen",
+    "audioHint": "Aufgenommen wird der Ton des ganzen PCs, auch Benachrichtigungen. OFA ist währenddessen stumm.",
+    "fps": "Bildrate",
+    "hintVisible": "Fenster zumindest teilweise sichtbar lassen und nicht minimieren. Die Stream-Webseite darf verdeckt sein, aber auch nicht minimiert.",
+    "hintDrm": "Kopiergeschütztes Video kann schwarz bleiben.",
+    "start": "Aufnahme starten",
+    "starting": "Aufnahme startet …",
+    "errors": {
+      "no_project": "Zuerst ein Projekt öffnen.",
+      "read_only": "Projekt ist schreibgeschützt.",
+      "disk_full": "Zu wenig Speicherplatz für eine Aufnahme – Platz schaffen und erneut starten.",
+      "no_ffmpeg": "ffmpeg wurde nicht gefunden – App neu installieren.",
+      "not_found": "Fenster nicht mehr vorhanden – Liste wurde aktualisiert, bitte neu wählen.",
+      "busy": "Es läuft bereits eine Fenster-Aufnahme – zuerst diese stoppen.",
+      "capture_failed": "Fenster konnte nicht aufgenommen werden – Fenster sichtbar machen und erneut versuchen."
+    },
+    "stalled": "Kein neues Bild – Fenster sichtbar lassen und nicht minimieren. Die Aufnahme läuft weiter.",
+    "noAudio": "Aufnahme läuft ohne Ton: keine Tonausgabe gefunden.",
+    "closed": "Fenster wurde geschlossen – Aufnahme gestoppt und wird als MP4 gespeichert.",
+    "failed": "Fenster-Aufnahme abgebrochen – bereits Aufgenommenes wird als MP4 gespeichert. Fenster neu wählen, um weiter aufzunehmen.",
+    "dismiss": "Ausblenden",
+    "notSaved": "MP4 konnte nicht erstellt werden – die Aufnahme bleibt im Projekt und ist dort weiter abspielbar.",
+    "appMuted": "OFA stumm (PC-Ton wird aufgenommen)",
+    "recording": "Fenster-Aufnahme"
+  },
+  "milestone": {
+    "menuTitle": "Meilenstein bei {{time}}",
+    "moves": "Schon gesetzt. Nochmal wählen verschiebt ihn hierher.",
+    "teamTitle": "{{type}}: Welches Team?",
+    "typeNumber": "Trikotnummer tippen oder Spieler wählen",
+    "unknownNumber": "#{{number}} steht nicht zur Auswahl",
+    "confirmNumber": "#{{number}}: Enter zum Speichern",
+    "changePlayers": "Team/Spieler ändern",
+    "delete": "Löschen",
+    "deleteKey": "Entf",
+    "failed": "Speichern fehlgeschlagen. Prüf, ob das Projekt offen und nicht schreibgeschützt ist.",
+    "side": {
+      "home": "Heim",
+      "away": "Auswärts"
+    },
+    "key": {
+      "goal": "T",
+      "card_yellow": "G",
+      "card_red": "R",
+      "substitution": "W"
+    },
+    "who": {
+      "scorer": "Wer hat getroffen?",
+      "player": "Welcher Spieler?",
+      "out": "Wer geht raus?",
+      "in": "Wer kommt rein?"
+    },
+    "nobody": {
+      "scorer": "Ohne Schütze",
+      "player": "Ohne Spieler",
+      "out": "Ohne Spieler",
+      "in": "Ohne Einwechselspieler"
+    },
+    "type": {
+      "kickoff_1h": "Anpfiff 1. Halbzeit",
+      "end_1h": "Ende 1. Halbzeit",
+      "kickoff_2h": "Anpfiff 2. Halbzeit",
+      "end_2h": "Ende 2. Halbzeit",
+      "kickoff_et1": "Anpfiff 1. Verlängerung",
+      "end_et1": "Ende 1. Verlängerung",
+      "kickoff_et2": "Anpfiff 2. Verlängerung",
+      "end_et2": "Ende 2. Verlängerung",
+      "penalties_start": "Elfmeterschießen",
+      "goal": "Tor",
+      "card_yellow": "Gelbe Karte",
+      "card_red": "Rote Karte",
+      "substitution": "Wechsel"
+    }
+  },
+  "match": {
+    "needsKickoff": "Uhr und Stand erscheinen nach dem Anpfiff – M drücken",
+    "clock": {
+      "on": "Spieluhr ein",
+      "off": "Spieluhr aus"
+    },
+    "score": {
+      "on": "Spielstand ein",
+      "off": "Spielstand aus"
+    },
+    "side": {
+      "home": "HEIM",
+      "away": "GAST"
+    },
+    "stopped": {
+      "break": "Pause",
+      "end": "Ende"
+    },
+    "period": {
+      "1H": "1. HZ",
+      "2H": "2. HZ",
+      "ET1": "1. VL",
+      "ET2": "2. VL",
+      "PEN": "Elfm."
+    },
+    "periodLong": {
+      "1H": "1. Halbzeit",
+      "2H": "2. Halbzeit",
+      "ET1": "1. Verlängerung",
+      "ET2": "2. Verlängerung",
+      "PEN": "Elfmeterschießen"
+    },
+    "periodLength": "Halbzeit in diesem Spiel",
+    "minutes": "Minuten",
+    "minutesRange": "{{min}} bis {{max}} Minuten"
+  },
+  "diagnostics": {
+    "crash": {
+      "banner": "OFA hatte beim letzten Mal einen schweren Fehler.",
+      "view": "Bericht ansehen",
+      "dismiss": "Verwerfen",
+      "dialogTitle": "Absturzbericht",
+      "dialogHint": "Das ist der ganze Bericht. „Bei GitHub melden“ kopiert ihn und öffnet eine leere, öffentliche Meldung im Browser. Dort fügst du ihn mit Strg+V ein.",
+      "github": "Bei GitHub melden"
+    }
+  }
+}

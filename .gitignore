@@ -1,0 +1,41 @@
+node_modules/
+dist/
+out/
+/apps/desktop/release/
+/apps/desktop/build/npm-licenses.txt
+.vite/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+.venv/
+*.pyc
+# projects & media never committed
+# (no *.ts here: that would ignore all TypeScript sources; HLS segments live in recordings/)
+*.ofa/
+recordings/
+*.mp4
+!**/test/fixtures/**
+# Bundled BtbN ffmpeg/ffprobe (fetched by pnpm ffmpeg:fetch); keep README only.
+/vendor/ffmpeg/*
+!/vendor/ffmpeg/README.md
+# Bundled yt-dlp (fetched by pnpm ytdlp:fetch); keep README only.
+/vendor/mediamtx/*
+!/vendor/mediamtx/README.md
+/vendor/yt-dlp/*
+!/vendor/yt-dlp/README.md
+# test artifacts
+# mediamtx (RTSP e2e) auto-generated certs if it ever runs with the repo as cwd
+apps/desktop/auto.crt
+apps/desktop/auto.key
+test-results/
+playwright-report/
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

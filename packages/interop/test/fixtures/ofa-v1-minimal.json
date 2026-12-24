@@ -1,0 +1,91 @@
+{
+  "format": "ofa-project",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-19T10:00:00.000Z",
+  "app": { "name": "OpenFootballAnalyzer", "version": "0.0.0" },
+  "project": { "name": "Testspiel" },
+  "match": {
+    "id": "01MATCH",
+    "date": "2026-12-19",
+    "competition": "Testliga",
+    "venue": "Platz 1",
+    "notes": "",
+    "homeTeam": {
+      "id": "t1",
+      "name": "Heim",
+      "shortName": "HEI",
+      "color": "#3D8BFD",
+      "kind": "own"
+    },
+    "awayTeam": {
+      "id": "t2",
+      "name": "Gast",
+      "shortName": "GAS",
+      "color": "#EF4444",
+      "kind": "opponent"
+    },
+    "ownPlayers": [
+      { "id": "p1", "firstName": "Spieler", "lastName": "A", "number": 7, "positions": ["W"] }
+    ]
+  },
+  "template": {
+    "id": "tpl",
+    "version": 1,
+    "name": { "de": "Vorlage", "en": "Template" },
+    "categories": [
+      {
+        "id": "cross",
+        "name": { "de": "Flanke", "en": "Cross" },
+        "color": "#3D8BFD",
+        "hotkey": "F",
+        "mode": "fixed",
+        "leadMs": 5000,
+        "lagMs": 3000,
+        "defaultLabels": [],
+        "askPlayer": true,
+        "askRating": true
+      }
+    ],
+    "labelGroups": []
+  },
+  "tags": [
+    {
+      "id": "01TAGA",
+      "categoryId": "cross",
+      "startMs": 1000,
+      "endMs": 6000,
+      "playerIds": ["p1"],
+      "labelIds": [],
+      "rating": "good",
+      "pitchPos": { "x": 0.5, "y": 0.25 },
+      "note": "",
+      "createdAt": 1700000000000,
+      "updatedAt": 1700000000000,
+      "authorId": "local"
+    },
+    {
+      "id": "01TAGB",
+      "categoryId": "cross",
+      "startMs": 9000,
+      "endMs": 12000,
+      "playerIds": [],
+      "labelIds": [],
+      "rating": null,
+      "pitchPos": null,
+      "note": "Notiz",
+      "createdAt": 1700000000001,
+      "updatedAt": 1700000000001,
+      "authorId": "local"
+    }
+  ],
+  "tagLinks": [
+    {
+      "id": "01LINK",
+      "fromTagId": "01TAGA",
+      "toTagId": "01TAGB",
+      "kind": "leads_to",
+      "createdAt": 1700000000002
+    }
+  ],
+  "sources": []
+}

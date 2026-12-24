@@ -1,0 +1,23 @@
+{
+  "name": "@ofa/interop",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Exporters/importers: Sportscode XML, CSV, OFA JSON, EDL/FCPXML",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p scripts/tsconfig.json",
+    "schema:write": "node scripts/write-schema.ts",
+    "golden:write": "node scripts/write-sportscode-golden.ts",
+    "golden:write-csv": "node scripts/write-tags-csv-golden.ts"
+  },
+  "dependencies": {
+    "@ofa/core": "workspace:*",
+    "fast-xml-builder": "1.3.2",
+    "fast-xml-parser": "5.12.1",
+    "zod": "4.6.7"
+  }
+}

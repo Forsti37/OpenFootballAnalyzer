@@ -1,0 +1,18 @@
+{
+  "name": "@ofa/ipc",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "zod schemas and types for every IPC channel",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ofa/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}
