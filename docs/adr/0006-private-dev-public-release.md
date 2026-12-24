@@ -3,7 +3,7 @@
 Status: accepted
 
 Development happens in a private repository. On a version tag a workflow there builds a **snapshot**
-and pushes it as one commit, together with the tag, to the public `OpenFootballAnalyzer`. The public
+and pushes it as one commit, then the tag, to the public `OpenFootballAnalyzer`. The public
 `release.yml` builds and tests the MSI and publishes the GitHub release, which is also the update feed
 (ADR 0013).
 

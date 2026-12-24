@@ -5,14 +5,20 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  # In case GitHub does not start it for a tag: "Run workflow" and choose the tag, not a branch.
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# Two runs for one tag would delete each other's draft.
+concurrency: release-${{ github.ref }}
 
 jobs:
   # GPL: the source of the ffmpeg and yt-dlp binaries, once per pair of versions. Runs scripts of
   # other projects, so this job cannot write to the repo.
   sources:
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
@@ -49,6 +55,7 @@ jobs:
           retention-days: 3
 
   msi:
+    if: github.ref_type == 'tag'
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -116,10 +123,11 @@ jobs:
           version="${TAG#v}"
           name="OpenFootballAnalyzer-$version.msi"
           test "$(ls msi)" = "$name"
-          # A second run after a failure: remove the draft of the first one, never a published release.
-          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
-            gh release delete "$TAG" --yes
-          fi
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo missing)
+          # GitHub would allow a second release as a draft next to the published one.
+          if [ "$draft" = false ]; then echo "$TAG is already published"; exit 1; fi
+          # A second run after a failure: remove the draft of the first one.
+          if [ "$draft" = true ]; then gh release delete "$TAG" --yes; fi
           gh release create "$TAG" --draft --verify-tag --title "OpenFootballAnalyzer $version" \
             --notes-file "docs/releases/$version.md" "msi/$name"
           # The app only installs what matches this checksum of GitHub: compare it with our file.

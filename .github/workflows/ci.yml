@@ -33,4 +33,6 @@ jobs:
       - run: pnpm ffmpeg:fetch
       - run: pnpm ytdlp:fetch
       - run: pnpm mediamtx:fetch
+      # Otherwise the first tests unpack it at the same time and one cannot start the app.
+      - run: pnpm --filter @ofa/desktop exec install-electron
       - run: pnpm test:e2e
