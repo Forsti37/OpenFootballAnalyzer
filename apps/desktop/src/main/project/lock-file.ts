@@ -2,6 +2,7 @@
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROJECT_LOCK_FILE, type ProjectLock } from '@ofa/core';
+import { ulid } from 'ulid';
 import { z } from 'zod';
 
 const projectLockSchema = z.object({
@@ -32,12 +33,21 @@ export function readLock(projectRoot: string): ProjectLock | null {
   }
 }
 
-/** Write-then-rename so a sync client never uploads a half-written lock. */
+/**
+ * Write-then-rename so a sync client never uploads a half-written lock. The name cannot be guessed:
+ * a link planted there in a synced project would be followed.
+ */
 export function writeLock(projectRoot: string, lock: ProjectLock): void {
   const target = lockPath(projectRoot);
-  const temp = `${target}.${String(process.pid)}.tmp`;
-  writeFileSync(temp, JSON.stringify(lock));
-  renameSync(temp, target);
+  const temp = `${target}.${ulid()}.tmp`;
+  try {
+    writeFileSync(temp, JSON.stringify(lock), { flag: 'wx' });
+    renameSync(temp, target);
+  } catch (error) {
+    // A sync client may hold the lock for a moment: every heartbeat would leave another file.
+    rmSync(temp, { force: true });
+    throw error;
+  }
 }
 
 export function removeLock(projectRoot: string): void {

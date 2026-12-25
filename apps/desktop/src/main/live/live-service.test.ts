@@ -2,6 +2,7 @@
 import { spawn } from 'node:child_process';
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -11,6 +12,7 @@ import {
   openSync,
   closeSync,
   renameSync,
+  symlinkSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -20,7 +22,7 @@ import { liveRecordings, recordingGaps, videoSources } from '../project/project-
 import { JobRunner } from '../jobs/job-runner';
 import { createProjectService, type ProjectService } from '../project/project-service';
 import { createRecentProjects } from '../project/recent-projects';
-import { createSourceService } from '../project/source-service';
+import { createSourceService, safeDriveFileName } from '../project/source-service';
 import { createLiveService, type LiveService } from './live-service';
 import type { LiveSourceState } from './live-source-check';
 import { createStreamSecretStore, type StreamSecretStore } from './stream-secret-store';
@@ -195,9 +197,15 @@ describe('live service', () => {
     expect(running.freeBytes).toBe(BIG);
     expect(await live.deleteSegments(source.id)).toEqual({ ok: false, error: 'not_finalized' });
 
+    // A synced project could bring a link under this name, and ffmpeg follows links.
+    const planted = join(projectPath, 'media', `${safeDriveFileName(`${source.label}.mp4`)}.remux`);
+    mkdirSync(dirname(planted), { recursive: true });
+    writeFileSync(planted, 'foreign');
     const stopped = await live.stop(source.id);
     if (!stopped.ok) throw new Error('stop');
     expect(await jobDone(jobs, stopped.finaliseJobId)).toBe('succeeded');
+    expect(readFileSync(planted, 'utf8')).toBe('foreign');
+    rmSync(planted);
     expect(await live.stop(source.id)).toEqual({ ok: false, error: 'not_recording' });
 
     const [dto] = createSourceService({
@@ -746,6 +754,21 @@ describe('live service', () => {
       await live.stopAll();
       expect((await live.status()).recordings).toHaveLength(1);
       expect((await live.status()).recordings[0]?.state).toBe('finalized');
+    });
+
+    it('never continues in a folder with a planted link, but still saves', async () => {
+      const { path, sourceId } = await crashed();
+      const dir = dirname(allFiles(path).find((f) => f.endsWith('index.m3u8')) ?? '');
+      // A junction needs no special right on Windows; elsewhere the type is ignored.
+      symlinkSync(root, join(dir, 'seg_000010.ts'), 'junction');
+      const live = make({ checkSource: () => Promise.resolve('live') });
+      expect((await live.recover({ sourceId, action: 'resume' })).ok).toBe(false);
+      expect((await live.status()).recordings[0]?.state).toBe('recoverable');
+      expect(await live.recover({ sourceId, action: 'save' })).toEqual({ ok: true });
+      await until(
+        async () => (await live.status()).recordings[0]?.state === 'finalized',
+        'finalised',
+      );
     });
 
     it('only saves, also when the address is gone', async () => {

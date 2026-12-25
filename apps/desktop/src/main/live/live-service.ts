@@ -748,7 +748,8 @@ export function createLiveService(options: LiveServiceOptions): LiveService {
     );
     await handle.close();
     const finalPath = join(realMedia, fileName);
-    const tempPath = `${finalPath}.remux`;
+    // ffmpeg would follow a link planted in a synced project: nobody can guess this name.
+    const tempPath = join(realMedia, `${ulid()}.mp4.remux`);
     let renamed = false;
     try {
       const child = launch(buildFinaliseArgs({ playlist, output: tempPath }));
@@ -1014,9 +1015,12 @@ export function createLiveService(options: LiveServiceOptions): LiveService {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
       throw error;
     });
-    const names = (await readdir(dir, { withFileTypes: true }))
-      .filter((f) => f.isFile())
-      .map((f) => f.name);
+    const entries = await readdir(dir, { withFileTypes: true });
+    // ffmpeg would write the next segments through a link planted in a synced project.
+    if (forResume && entries.some((entry) => entry.isSymbolicLink())) {
+      throw new Error('link in recording folder');
+    }
+    const names = entries.filter((f) => f.isFile()).map((f) => f.name);
     if (!info?.isFile()) {
       if (names.some((name) => name.startsWith('seg_'))) throw new Error('playlist missing');
       return null;

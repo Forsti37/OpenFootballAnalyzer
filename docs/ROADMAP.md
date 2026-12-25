@@ -63,7 +63,7 @@ Work top to bottom. Each line = one branch/PR. Tick `[x]` when the Definition of
 
 - [x] SYS-3 MSI + auto-update · SYS-4/5 crash opt-in, logs
 - [x] README, screenshots, user guide (de/en)
-- [ ] Public snapshot workflow tested end-to-end (with 0.9.1)
+- [ ] Public snapshot workflow tested end-to-end (with 0.9.2)
 
 ## Phase 2 — OFA Reel (moved before tracking: highest everyday value)
 

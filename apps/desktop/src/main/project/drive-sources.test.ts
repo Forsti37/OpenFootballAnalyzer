@@ -7,6 +7,7 @@ import {
   readFileSync,
   rmSync,
   symlinkSync,
+  writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -17,7 +18,7 @@ import { JobRunner } from '../jobs/job-runner';
 import type { DriveClient, DriveFileMeta } from '../media/drive-types';
 import { createProjectService, type ProjectService } from './project-service';
 import { createRecentProjects } from './recent-projects';
-import { createSourceService, safeDriveFileName } from './source-service';
+import { createSourceService, reserveMediaFile, safeDriveFileName } from './source-service';
 
 const APP_MIGRATIONS = join(__dirname, '..', 'db', 'migrations');
 const PROJECT_MIGRATIONS = join(__dirname, 'migrations');
@@ -183,7 +184,7 @@ describe('drive sources', () => {
     mkdirSync(media, { recursive: true });
     const outside = join(root, 'outside.txt');
     try {
-      // Dangling link: stat() would call the name free, open() without wx would follow it.
+      // Dangling link: stat() would call the name free, and on Windows even open('wx') follows it.
       symlinkSync(outside, join(media, 'clip.mp4.part'), 'file');
     } catch {
       ctx.skip(); // Windows without the symlink privilege
@@ -198,6 +199,14 @@ describe('drive sources', () => {
     expect(await waitJob(jobs, started.jobId)).toBe('succeeded');
     expect(existsSync(outside)).toBe(false);
     expect(readFileSync(join(media, 'clip (1).mp4'), 'utf8')).toBe('0123456789');
+  });
+
+  it('takes another name when a temporary file of that name exists', async () => {
+    writeFileSync(join(root, 'clip.mp4.part'), 'foreign');
+    const reserved = await reserveMediaFile(root, 'clip.mp4');
+    await reserved.handle.close();
+    expect(reserved.fileName).toBe('clip (1).mp4');
+    expect(readFileSync(join(root, 'clip.mp4.part'), 'utf8')).toBe('foreign');
   });
 
   it('removes the .part file and leaves the row untouched on size mismatch', async () => {

@@ -35,4 +35,6 @@ jobs:
       - run: pnpm mediamtx:fetch
       # Otherwise the first tests unpack it at the same time and one cannot start the app.
       - run: pnpm --filter @ofa/desktop exec install-electron
+      # Some tests only run or only fail on Windows; most PCs skip those that need symlinks.
+      - run: pnpm test
       - run: pnpm test:e2e

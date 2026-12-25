@@ -161,8 +161,8 @@ const pathTaken = (path: string): Promise<boolean> =>
     (error: unknown) => (error as NodeJS.ErrnoException).code !== 'ENOENT',
   );
 
-async function removeYoutubeDownloadTemps(mediaDir: string, fileName: string): Promise<void> {
-  const prefix = `${fileName}.ytdl`;
+async function removeYoutubeDownloadTemps(mediaDir: string, tempId: string): Promise<void> {
+  const prefix = `${tempId}.ytdl`;
   const names = await readdir(mediaDir).catch(() => [] as string[]);
   await Promise.all(
     names
@@ -186,9 +186,10 @@ export async function assertLocalMediaFile(realMedia: string, filePath: string):
 }
 
 /**
- * Reserves `<name>.part` in `mediaDir` with an exclusive create (`wx`: never follows or
- * overwrites an existing entry, symlinks included) and returns the open handle. The project
- * folder may be synced from another PC, so its contents are not trusted.
+ * Reserves `<name>.part` in `mediaDir` with an exclusive create and returns the open handle. The
+ * project folder may be synced from another PC, so its contents are not trusted: an existing entry
+ * is never overwritten or followed. `wx` alone is not enough, because Windows follows a dangling
+ * symlink and creates its target.
  */
 export async function reserveMediaFile(
   mediaDir: string,
@@ -199,8 +200,8 @@ export async function reserveMediaFile(
   for (let n = 0; n < 1000; n += 1) {
     const candidate = n === 0 ? name : `${stem} (${String(n)})${ext}`;
     const finalPath = join(mediaDir, candidate);
-    if (await pathTaken(finalPath)) continue;
     const partPath = `${finalPath}.part`;
+    if ((await pathTaken(finalPath)) || (await pathTaken(partPath))) continue;
     try {
       const handle = await open(partPath, 'wx');
       return { fileName: candidate, partPath, handle };
@@ -550,7 +551,9 @@ export function createSourceService(options: SourceServiceOptions): SourceServic
       const finalPath = join(realMedia, fileName);
       // yt-dlp merge `correct_ext()` rewrites a `.part` suffix to `.part.mp4`, and an existing
       // empty placeholder makes a progressive download skip. Keep `.part` only as the name lock.
-      const downloadPath = `${finalPath}.ytdl.mp4`;
+      // yt-dlp would follow a link planted in a synced project: nobody can guess this name.
+      const tempId = ulid();
+      const downloadPath = join(realMedia, `${tempId}.ytdl.mp4`);
       let renamed = false;
       try {
         await runYtdlp({
@@ -596,7 +599,7 @@ export function createSourceService(options: SourceServiceOptions): SourceServic
         await rm(partPath, { force: true });
         // A failed probe/DB update after the rename would leave a large file with no source row.
         if (renamed) await rm(finalPath, { force: true }).catch(() => undefined);
-        await removeYoutubeDownloadTemps(realMedia, fileName);
+        await removeYoutubeDownloadTemps(realMedia, tempId);
         if (error instanceof YtdlpError) throw new Error(error.code, { cause: error });
         throw error;
       }

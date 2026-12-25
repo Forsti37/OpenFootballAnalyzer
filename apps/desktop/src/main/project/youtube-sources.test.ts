@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { closeAppDatabase, openAppDatabase, type AppDatabase } from '../db/open-database';
 import { JobRunner } from '../jobs/job-runner';
@@ -100,9 +100,10 @@ describe('youtube sources', () => {
     const fake = join(root, 'fake-ytdlp.mjs');
     writeFileSync(
       fake,
-      `import { copyFileSync } from 'node:fs';
+      `import { copyFileSync, writeFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 const output = args[args.indexOf('-o') + 1];
+writeFileSync(${JSON.stringify(join(root, 'output.txt'))}, output);
 copyFileSync(${JSON.stringify(FIXTURE)}, output);
 console.log('download: 100.0%');
 `,
@@ -126,6 +127,10 @@ console.log('download: 100.0%');
     expect(dto?.origin).toEqual({ kind: 'youtube', videoId: 'dQw4w9wgGcQ' });
     const mediaNames = readdirSync(join(created.project.path, 'media'));
     expect(mediaNames.some((name) => name.endsWith('.mp4') && !name.includes('.ytdl.'))).toBe(true);
+    // yt-dlp follows links: a name that can be guessed could be planted in a synced project.
+    expect(basename(readFileSync(join(root, 'output.txt'), 'utf8'))).toMatch(
+      /^[0-9A-Z]{26}\.ytdl\.mp4$/,
+    );
     expect(mediaNames.some((name) => name.includes('.ytdl.') || name.endsWith('.part'))).toBe(
       false,
     );
